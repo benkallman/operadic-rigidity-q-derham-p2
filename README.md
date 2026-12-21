@@ -12,7 +12,7 @@ This paper continues the study begun in *Framing Dependence, Canonical Compariso
 | Paper 1 Zenodo record | https://zenodo.org/records/25451504 |
 | Paper 1 repository | https://github.com/benkallman/framing-dependence-q-derham-p2 |
 
-A Zenodo DOI for this paper (Paper 2) will be added here once it is minted.
+Zenodo archive for this paper (Paper 2, v1.0.0): version DOI [10.5281/zenodo.25494987](https://doi.org/10.5281/zenodo.25494987), record [25494987](https://zenodo.org/records/25494987), concept DOI [10.5281/zenodo.25494986](https://doi.org/10.5281/zenodo.25494986).
 
 ## Abstract
 
@@ -78,7 +78,7 @@ or equivalently
 | operadic_rigidity_q_derham_p2.tex | 97066 | `c07b89d3607adf8cde7bad727c3d1ee3774361be8e8c78f6bf51b3f913f9ff45` |
 | operadic_rigidity_q_derham_p2.pdf | 576010 | `9e071011639a511f165e90bd907756c1f954193ca5e66001584e2d2684190482` |
 | Makefile | 338 | `7788b7f34e08b45655e93076732c7b44feb5bde6e0399230ea73dae4c45c3148` |
-| CITATION.cff | 2107 | `8e4d180a05951f2645eaf6b110fa84aa8c7b44ac481dd61a225cd5e748a0fc36` |
+| CITATION.cff | 2151 | `f7234d5008be42aa5a10d00202e3666a3a42a78b9f3383ea6138cc87f91a580c` |
 | LICENSE | 497 | `386f0129f2fc1b3d7f33c8123fcc5c41e6bbb64fe780f477ab02e04c678329d4` |
 
 README.md is not listed because it contains this table. To check every file at once: `sha256sum operadic_rigidity_q_derham_p2.tex operadic_rigidity_q_derham_p2.pdf Makefile CITATION.cff LICENSE`.

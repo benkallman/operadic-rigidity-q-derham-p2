@@ -8,6 +8,7 @@ authors:
     email: "0x888.art@gmail.com"
 version: "1.0.0"
 date-released: "2026-12-21"
+doi: "10.5281/zenodo.25494987"
 repository-code: "https://github.com/benkallman/operadic-rigidity-q-derham-p2"
 license: CC-BY-4.0
 abstract: >-
@@ -47,4 +48,5 @@ preferred-citation:
       given-names: "Benjamin Banker"
       email: "0x888.art@gmail.com"
   year: 2026
-  url: "https://github.com/benkallman/operadic-rigidity-q-derham-p2"
+  doi: "10.5281/zenodo.25494987"
+  url: "https://doi.org/10.5281/zenodo.25494987"
