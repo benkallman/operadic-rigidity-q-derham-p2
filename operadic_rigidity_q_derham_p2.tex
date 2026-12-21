@@ -1,0 +1,964 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cL}{\mathbb{L}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\fil}{\operatorname{fil}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Equiv}{\operatorname{Equiv}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\THH}{\operatorname{THH}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Barc}{\operatorname{Bar}}
+\newcommand{\Prim}{\operatorname{Prim}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\qHdg}{\mathrm{qHdg}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\DAlg}{\mathrm{DAlg}}
+\newcommand{\FilDAlg}{\mathrm{FilDAlg}}
+\newcommand{\GrDAlg}{\mathrm{GrDAlg}}
+\newcommand{\FilAlg}{\mathrm{FilAlg}}
+\newcommand{\GrAlg}{\mathrm{GrAlg}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\Alg}{\mathrm{Alg}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sq}{\square}
+\newcommand{\qint}[1]{[#1]_q}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\cofib}{cofib}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\divis}{div}
+
+\title[Operadic rigidity and unnormalized framing dichotomies at $p=2$]{Operadic Rigidity, Unnormalized Framing Dichotomies, and Higher Power Operations in Integral $q$-de Rham Cohomology at $p = 2$}
+
+\author{Benjamin Banker Kallman}
+% \address{}
+\email{0x888.art@gmail.com}
+
+\date{December 21, 2026}
+
+\subjclass[2020]{Primary 14F30; Secondary 13A35, 18M70, 55P43, 55S12}
+\keywords{$q$-de Rham cohomology, $q$-Hodge filtration, framing dependence, operadic rigidity, Dyer--Lashof operations, $p=2$}
+
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+Let $t = q - 1$. Continuing our study of integral $q$-de Rham and $q$-Hodge complexes at the prime $p = 2$ without inverting $2$, we establish a sharp operadic and arithmetic hierarchy governing the dependence of the fixed-framing $q$-Hodge filtration on the choice of \'etale coordinates. Working in the unconditional algebraic $q$-PD model $F^\star_{\mathrm{alg}}(S,\sq) \in \FilDAlg_{(q-1)^\star A\llbracket q-1\rrbracket}$ and its mod-$2$ associated graded $G^\star_X \in \GrDAlg_{\F_2[\bar{t}]}$, we prove:
+(1)~an unnormalized $\sigma$-conjugacy criterion for equivalences $G^\star_X \xrightarrow{\sim} G^\star_Y$ and a four-chart atlas ($\A^1$, $S_{\mathrm{loc}}$, a genus-$1$ elliptic curve $S_E$, and the $2$-dimensional curved Artin--Schreier chart $S_{\mathrm{curved}}$), showing that unnormalized mod-$2$ equivalences are empty for $(x, x+x^2)$ on $S_{\mathrm{loc}}$ and $S_E$, yet \emph{exist across all weights} on $S_{\mathrm{curved}}$ via an explicit automorphism $f_0$;
+(2)~Cartier-lift coherence, universal exact integral $q$-PD triple-overlap identities, unbounded filtration-defect non-invertibility of the span inclusions $\iota_X, \iota_Y$, and an unconditional mod-$t^2$ $2$-adic pole obstruction ruling out normalized strict cosimplicial $\Z_2[t]/(t^2)$-algebra comparisons even unfiltered;
+(3)~complete verification of Wagner's Assumption~$3.2(\E_1)$ at $p = 2$ for every framed smooth $A$-algebra, together with a mod-$4$ Witt-vector structure-map defect $V(x^3) = 2[x^{3/2}]$ separating distinct framings;
+(4)~a sharp mod-$2$ vs.\ mod-$4$ operadic rigidity hierarchy on $S_{\mathrm{curved}}$: pointwise rigidity fails at $\E_1$ (where $C^*(T^r;R)$ is strictly formal); combining the algebraic $q$-PD hinge $\mathrm{R1\text{-}alg}$ with Lurie's \emph{DAG~XIII} (Theorem~2.6.13) and our coordinate-free Cartier and valuation obstructions closes unnormalized $\FilAlg_{\E_\infty}$ Statement~B over $(\Z/4)\llbracket t\rrbracket$ across all of $\Aut_{\F_2}(S_0)$; independently, cochain-level augmented $\E_2$ bar-bialgebra rigidity holds unconditionally via a Gerstenhaber--Voronov--Baues bar product and Mahler idempotent obstruction (requiring neither \emph{DAG~XIII} nor any coordinate PDE), and under $\mathrm{R1\text{-}alg}$ alone closes augmented $\FilAlg_{\E_2}$ Statement~B over $(\Z/4)\llbracket t\rrbracket$ across all of $\Aut_{\F_2}(S_0)$, while un-augmented $\E_2$ Statement~B remains explicitly open after refuting the naive Hochschild shuffle-product route; and
+(5)~exact computation of higher Dyer--Lashof operations $Q_i$ ($i \ge 2$) on $G^\star_X$, proving $Q_r|_{H^k(G^\star_X)} = \Lambda^k(Q_1)\,\delta_{r,k}$ so that no $Q_i$ ($i \ge 2$) produces a new framing obstruction beyond $Q_1$, accompanied by a primary-source dependency audit showing that $0/19$ algebraic results rely on the topological $\TC^-$ bridge.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+% ============================================================================
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Scope and separation from Paper~1}
+In the companion paper~\cite{Kal26} (\emph{Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral $q$-de Rham Cohomology at $p=2$}, Zenodo \texttt{10.5281/zenodo.25451504}, GitHub \texttt{benkallman/framing-dependence-q-derham-p2} v1.0.0), we analyzed normalized comparisons of fixed-framing integral $q$-de Rham complexes at $p = 2$: the integral $q$-Pochhammer comparison on $\A^1$ and $\A^2$, uniqueness of the integral filtered $0$-cell on $\A^n$, all-orders rational filtered homotopies and their chain-level ambiguity, exact \'etale $\delta$-lifts and mod-$t^2$ comparisons on a curved Artin--Schreier chart, explicit filtered \v{C}ech framing obstructions, and an audit of Wagner's filtered \v{C}ech--de Rham bicomplex~\cite{Wku}.
+
+The present paper is a self-contained sequel that moves from \emph{normalized} comparisons to the full \emph{unnormalized} and \emph{operadic} classification of framing dependence at $p = 2$. We cite~\cite{Kal26} for normalized \v{C}ech obstructions and rational homotopies rather than duplicating them, and focus on six structural themes:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \textbf{Unnormalized framing dichotomy and four-chart atlas} (\S\ref{sec:atlas}): how the associated-graded Dyer--Lashof operation $Q_1^X = \bar{t} K_X$ governs unnormalized equivalences $G^\star_X \xrightarrow{\sim} G^\star_Y$ via a Frobenius-semilinear $\sigma$-conjugacy law, producing emptiness on $S_{\mathrm{loc}}$ and a genus-$1$ elliptic curve $S_E$, contrasted with an explicit \emph{all-weights} mod-$2$ equivalence $\Psi : G^\star_X \xrightarrow{\sim} G^\star_U$ on the $2$-dimensional curved Artin--Schreier chart $S_{\mathrm{curved}}$.
+\item \textbf{Cartier-lift coherence, universal $q$-PD triple identities, and the cosimplicial $2$-adic pole} (\S\ref{sec:cartier}): strict cocycle laws for Cartier lifts and Bhatt--Scholze $q$-PD generators on triple overlaps, relative operation coherence on spans without inverting comparison maps, unbounded filtration-defect non-invertibility of $\iota_X, \iota_Y$, and an unconditional mod-$t^2$ $2$-adic pole obstruction ruling out normalized strict cosimplicial $\Z_2[t]/(t^2)$-algebra maps even unfiltered.
+\item \textbf{Wagner's Assumption~$3.2(\E_1)$ at $p = 2$} (\S\ref{sec:wagner-e1}): complete verification of $3.2(\E_1)$ for every framed smooth $A$-algebra (closing Wagner's Example~6.7 at $p = 2$), fixed-framing cover independence (conditional on Wagner~\cite[Corollaries~3.15 and~3.21]{Wku}), and a mod-$4$ Witt-vector structure-map defect separating distinct framings whose mod-$2$ perfections coincide.
+\item \textbf{The mod-$2$ vs.\ mod-$4$ operadic rigidity hierarchy} (\S\ref{sec:rigidity}): showing that the mod-$2$ equivalence $\Psi$ on $S_{\mathrm{curved}}$ cannot lift to $(\Z/4)\llbracket t\rrbracket$ in $\FilAlg_{\E_\infty}$ (via Lurie's \emph{DAG~XIII}~\cite{DAGXIII} and coordinate-free Cartier obstructions) or in $\FilAlg_{\E_2}^{\mathrm{aug}}$ (via an unconditional cochain-level bar-bialgebra and Mahler idempotent proof requiring no \emph{DAG~XIII}, combined with $\mathrm{R1\text{-}alg}$), whereas pointwise rigidity fails sharply at $\E_1$; we also isolate and honestly leave open the un-augmented $\E_2$ case after refuting the naive Hochschild shuffle-product route.
+\item \textbf{Higher Dyer--Lashof operations $Q_i$ ($i \ge 2$) and the topological dependency audit} (\S\ref{sec:higher-qi}): proving $Q_r|_{H^k(G^\star_X)} = \Lambda^k(Q_1)\,\delta_{r,k}$ in every dimension $d \ge 1$ (so no $Q_i$ with $i \ge 2$ yields a new framing obstruction beyond $Q_1$), proving that all mod-$2$ operations $Q_i$ are blind to the mod-$4$ obstruction matrix $M_P$, and auditing the exact dependency of our results on Wagner's topological $\TC^-$ bridge.
+\item \textbf{Computational verification summary} (\S\ref{sec:manifest}): documenting the standalone pure-Python-3 reproducibility companion suite ($28/28$ normal passes, $22/22$ perturbation failures, zero files written) and cleanly scoping what is verified symbolically versus proved by hand in the text.
+\end{enumerate}
+
+\subsection{Explicit separation of algebraic and topological hinges}
+Throughout this paper we maintain a strict distinction between two external bridges:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Hinge $\mathrm{R1\text{-}alg}$ (unconditional algebraic $q$-PD model):} For any smooth $\Z_2$-algebra $S$ with an admissible \'etale framing $\sq = (X_1,\dots,X_n) : \Z_2[T_1,\dots,T_n] \to S$, the degreewise $(2,t)$-completed $q$-PD \v{C}ech nerve $q\widehat{D}^\bullet_\sq$ of Wagner~\cite[\S6.11--6.12]{Wku} with its $q$-Hodge filtration totalizes unconditionally via Raksit's derived commutative algebra formalism~\cite[Construction~4.3.4, Remark~4.3.6]{Raksit} to
+\[
+  F^\star_{\mathrm{alg}}(S,\sq) \;:=\; \lim_{\Delta} \fil^\star_{\qHdg} q\widehat{D}^\bullet_\sq \;\in\; \FilDAlg_{(q-1)^\star \Z_2\llbracket q-1\rrbracket},
+\]
+and its mod-$2$ associated graded
+\[
+  G^\star_X \;:=\; \gr^\star\bigl(F^\star_{\mathrm{alg}}(S,\sq)\bigr) \otimes^{\cL}_{\Z_2[\bar{t}]} \F_2[\bar{t}] \;\simeq\; \lim_{\Delta}\bigl(\gr^\star_{\qHdg} q\widehat{D}^\bullet_\sq / 2\bigr) \;\in\; \GrDAlg_{\F_2[\bar{t}]}.
+\]
+Its companion operational hinge \textbf{$\mathrm{R1\text{-}op}$} identifies Petrov's cosimplicial Steenrod operation $P^0 = \varphi$~\cite[Proposition~3.15(2)]{Petrov} with Lawson's lower-indexed $\E_2$ Dyer--Lashof operation $Q_1 = Q^0$~\cite[Theorem~5.2, Remark~5.3]{Lawson} on $H^1(G^1_X) \to H^1(G^2_X)$.
+\item \textbf{Hinge $\mathrm{R1\text{-}top}$ (topological $\TC^-$ identification at $p = 2$):} The identification of $F^\star_{\mathrm{alg}}(S,\sq)$ with the even filtration on $\TC^-(\ku_{S,\sq}/\ku)$ at $p = 2$, which passes through Wagner's Theorems~4.14, 4.16, and~4.27~\cite{Wku}. As audited in \S\ref{sec:higher-qi}, \textbf{none} of the algebraic, cosimplicial, $\GrDAlg$, $\FilDAlg$, $\FilAlg_{\E_2}$, or $\FilAlg_{\E_\infty}$ theorems in \S\S\ref{sec:atlas}--\ref{sec:higher-qi} depend on $\mathrm{R1\text{-}top}$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the mod-$2$ vs.\ mod-$4$ operadic hierarchy on the $2$-dimensional curved Artin--Schreier chart $S_{\mathrm{curved}}$ for the framings $X = (x,y)$ and $U = (x+z,y)$.}
+\label{tab:hierarchy}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{4.1cm}p{2.3cm}p{3.8cm}p{4.5cm}@{}}
+\toprule
+Level & Coefficient ring & Status of $\Equiv(F_X, F_U)$ & Mechanism / Reference \\
+\midrule
+$\GrDAlg_{\F_2[\bar{t}]}$ (normalized) & $\F_2[\bar{t}]$ & $\varnothing$ & $K_U \neq K_X$ (\S\ref{sec:atlas}) \\
+$\GrDAlg_{\F_2[\bar{t}]}$ (unnormalized) & $\F_2[\bar{t}]$ & \textbf{Nonempty} ($\Psi = \Phi \circ (f_0)_*$) & All-weights mod-$2$ map (Thm.~\ref{thm:curved-psi}) \\
+$\Fil\mathrm{Mod}$ (filtered modules) & $\Z_2\llbracket t\rrbracket$, $(\Z/4)\llbracket t\rrbracket$ & \textbf{Nonempty} & Normalized filtered-module lift (Prop.~\ref{prop:filmod}) \\
+Pointwise $\Alg_{\E_1}(R)$ on $C^*(T^r;R)$ & $W_2(\F_{2^d})$ & Non-rigid (all $\GL_r(R)$) & Strict $\E_1$-formality (Thm.~\ref{thm:e1-formal}) \\
+$\FilAlg_{\E_2}^{\mathrm{aug}}$ (unnormalized) & $(\Z/4)\llbracket t\rrbracket$ & $\varnothing$ (all of $\Aut(S_0)$) & Bar-bialgebra + Mahler (Thm.~\ref{thm:e2-aug}(1)) \\
+$\FilAlg_{\E_2}^{\mathrm{aug}}$ lifting mod-$2$ equiv. & $(\Z/4)\llbracket t\rrbracket$ & $\varnothing$ & Special case of augmented emptiness (Cor.~\ref{cor:e2-lift}, from Thm.~\ref{thm:e2-aug}(1)) \\
+$\FilAlg_{\E_2}$ (un-augmented, general) & $(\Z/4)\llbracket t\rrbracket$ & \textbf{Open} (Problem~\ref{prob:unaug-e2}) & Shuffle $\neq \cup_1$ (\S\ref{sec:open-e2}) \\
+$\FilAlg_{\E_\infty}$ (unnormalized) & $(\Z/4)\llbracket t\rrbracket$, $\Z_2\llbracket t\rrbracket$ & $\varnothing$ (all of $\Aut(S_0)$) & Lem.~F/G + Prop.~H/I (Thm.~\ref{thm:einfty-all}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Algebraic $q$-PD Realization, Pointwise Reduction, and the Four-Chart Atlas}
+\label{sec:atlas}
+% ============================================================================
+
+Let $A = \Z_2\llbracket t\rrbracket$ with $q = 1 + t$ and $\qint{2} = 2 + t$. For a smooth $\Z_2$-algebra $S$ with mod-$2$ special fibre $S_0 := S/2S$ and an admissible \'etale framing $\sq_X : \Z_2[X_1,\dots,X_n] \to S$, let $q\widehat{D}^\bullet_X$ denote the degreewise $(2,t)$-completed $q$-PD \v{C}ech nerve of $S \to P^\bullet_X$ with Wagner's scaled rank-$1$ $q$-PD generators~\cite[Lemma~6.11]{Wku}
+\begin{equation}
+\label{eq:g2-def}
+  g_{2,i} \;:=\; (q-1)^2\,\widetilde{\gamma}_q^2\bigl(X_i^{(1)} - X_i^{(0)}\bigr) \;=\; \frac{a_i\bigl(a_i - t X_i^{(0)}\bigr)}{2 + t}, \qquad a_i := X_i^{(1)} - X_i^{(0)} \in \Fil^1,
+\end{equation}
+satisfying $(2+t)g_{2,i} = a_i^2 - t X_i^{(0)} a_i$ and cosimplicial coboundary
+\begin{equation}
+\label{eq:g2-coboundary}
+  \delta^1(g_{2,i}) \;=\; -a_i b_i, \qquad a_i = X_i^{(1)} - X_i^{(0)},\quad b_i = X_i^{(2)} - X_i^{(1)}.
+\end{equation}
+Modulo $2$ in $\gr^2_{\qHdg}(q\widehat{D}^1_X)/2$, the term $t g_{2,i} \in \Fil^3$ vanishes and $2\bar{g}_{2,i} = 0$, leaving the universal graded relation $\bar{a}_i^2 = \bar{t} X_i^{(0)} \bar{a}_i$.
+
+\subsection{Pointwise derived reduction and diagonal \v{C}ech identification of $Q_1^X$}
+Let $F^\star_X := F^\star_{\mathrm{alg}}(S,\sq_X)$ be the fixed-framing $q$-Hodge filtered complex. Naive levelwise mod-$(2,t^2)$ splitting fails on $F^1_X$: for instance on $\A^2$ the closed $1$-form $\omega = x^2 y\,\dd y \in Z^1_{\dR}(\F_2[x,y])$ satisfies $\nabla_q(\omega) = t x y\,\dd x \wedge \dd y \neq 0$, and no polynomial $\eta \in \Omega^1_{\F_2[x,y]}$ satisfies $\dd\eta = x y\,\dd x \wedge \dd y$. Instead, the correct reduction is the pointwise derived reduction $C^k := F^k_X \otimes^{\cL}_A \F_2$.
+
+\begin{proposition}[Pointwise derived reduction and diagonal \v{C}ech formula for $Q_1^X$]
+\label{prop:pointwise-q1}
+Let $S$ be smooth over $\Z_2$ with admissible framing $X = (X_1,\dots,X_n)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For all $k \ge 0$, $j \ge 0$, and $i > 0$, $\Tor_i^A((F^k_X)_j, \F_2) = 0$. Consequently,
+\[
+  H^1(C^1) = Z^1_{\dR}(S_0/\F_2), \qquad H^1(C^2) = t\,\Omega^1_{S_0/\F_2},
+\]
+and the weight-$1$ Rees quotient $\bar{F}^k := \cofib\bigl(t^2 : (F_X/2)^{k-2} \to (F_X/2)^k\bigr)$ satisfies $H^1(\bar{F}^2) = t\,Z^1_{\dR}(S_0/\F_2)$.
+\item For $a = u^{(1)} - u^{(0)} \in N^1(\fil^1 q\widehat{D}^\bullet_X)$, the diagonal derivative satisfies $\partial_{q,j}^{(1)}(a^2)\big|_\Delta = t X_j (\partial_{q,j} u)^2$ integrally. Under $\mathrm{R1\text{-}alg}$ and $\mathrm{R1\text{-}op}$ (identifying Petrov's $P^0 = \varphi$~\cite[Proposition~3.15(2)]{Petrov} with Lawson's $Q_1 = Q^0$~\cite[Theorem~5.2, Remark~5.3]{Lawson}), the associated-graded operation $Q_1^X : H^1(G^1_X) \to H^1(G^2_X)$ is given by
+\begin{equation}
+\label{eq:q1-kx}
+  Q_1^X(\omega) \;=\; \bar{t}\,K_X(\omega), \qquad K_X\!\left(\sum_{j=1}^n f_j\,\dd X_j\right) \;:=\; \sum_{j=1}^n f_j^2\,X_j\,\dd X_j \;\in\; Z^1_{\dR}(S_0/\F_2).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Each term $(F^k_X)_j = t^{\max(0,k-j)}\Omega^j_{S/\Z_2}\llbracket t\rrbracket$ is a free $A$-module up to $(2,t)$-completion (flat over $A = \Z_2\llbracket t\rrbracket$), so $\Tor_i^A((F^k_X)_j, \F_2) = 0$ for all $i > 0$. Reducing modulo $(2,t)$ kills the differential on $C^k$ in degrees $j < k$ and yields $C^1 = (t S_0 \xrightarrow{0} \Omega^1_{S_0} \xrightarrow{\dd} \Omega^2_{S_0} \to \cdots)$ and $C^2 = (t^2 S_0 \xrightarrow{0} t\Omega^1_{S_0} \xrightarrow{0} \Omega^2_{S_0} \to \cdots)$, giving $H^1(C^1) = Z^1_{\dR}(S_0/\F_2)$ and $H^1(C^2) = t\Omega^1_{S_0/\F_2}$. The cofiber $\bar{F}^2$ has degree-$1$ cocycles $t Z^1_{\dR}(S_0/\F_2)$ because $t\dd$ vanishes on $t\Omega^1_{S_0}$ modulo $t^2$ precisely on $\ker(\dd)$.
+
+(2)~By the $q$-Leibniz rule $\partial_{q,j}(fg) = \partial_{q,j}(f)g + \sigma_{q,j}(f)\partial_{q,j}(g)$ with $\sigma_{q,j}(X_j) = q X_j = (1+t)X_j$, applying $\partial_{q,j}^{(1)}$ to $a^2 = (u^{(1)} - u^{(0)})^2$ and restricting to the diagonal $u^{(1)} = u^{(0)}$ kills the linear term $a$ and leaves
+\[
+  \partial_{q,j}^{(1)}(a^2)\big|_\Delta \;=\; \bigl(\sigma_{q,j}^{(1)}(a) - a\bigr)\big|_\Delta \cdot \partial_{q,j} u \;=\; t X_j (\partial_{q,j} u)^2.
+\]
+In the associated graded $\gr^\star_{\qHdg}(q\widehat{D}^\bullet_X)/2$, the graded relation $\bar{a}_j^2 = \bar{t} X_j^{(0)} \bar{a}_j$ implies that termwise absolute Frobenius $\varphi$ on $\gr^1_{\qHdg}(q\widehat{D}^1_X)/2$ sends $\sum_j f_j \bar{a}_j \mapsto \bar{t}\sum_j f_j^2 X_j^{(0)} \bar{a}_j$. Under $\mathrm{R1\text{-}alg}$ and $\mathrm{R1\text{-}op}$, identifying $Q_1^X = P^0 = \varphi$ via~\cite[Proposition~3.15(2)]{Petrov} and~\cite[Theorem~5.2, Remark~5.3]{Lawson} yields~\eqref{eq:q1-kx}.
+\end{proof}
+
+Here $K_X : \Omega^1_{S_0} \to Z^1_{\dR}(S_0)$ is Frobenius-semilinear and represents the classical inverse Cartier operator $C^{-1} : \Omega^1_{S_0} \to H^1_{\dR}(S_0)$ at $p = 2$. Because the differential on $G^\star_X$ vanishes identically, $G^\star_X$ remembers the framing-dependent closed-form lift $K_X$ rather than merely its cohomology class $[K_X] = C^{-1}$.
+
+\subsection{The universal unnormalized $\sigma$-conjugacy criterion}
+Recall that $\bar{t}$ carries grading weight $w = 1$ and cohomological degree $0$. From the $q$-PD associated graded one obtains the low-weight cohomology table of $G^\star_X$:
+\begin{align*}
+  w = 0:&\quad H^0(G^0_X) = S_0,\quad H^{>0}(G^0_X) = 0;\\
+  w = 1:&\quad H^0(G^1_X) = \bar{t}\,S_0,\quad H^1(G^1_X) = \Omega^1_{S_0},\quad H^{\ge 2}(G^1_X) = 0;\\
+  w = 2:&\quad H^0(G^2_X) = \bar{t}^2 S_0,\quad H^1(G^2_X) = \bar{t}\,\Omega^1_{S_0},\quad H^2(G^2_X) = \Omega^2_{S_0}.
+\end{align*}
+Crucially, because $\bar{t}$ has weight $1$, there is zero $\bar{t}$-mixing in $H^0(G^0_X) = S_0$.
+
+\begin{theorem}[Unnormalized $\sigma$-conjugacy criterion]
+\label{thm:sigma-conj}
+Assume $\mathrm{R1\text{-}alg}$ and $\mathrm{R1\text{-}op}$, and suppose $\Omega^1_{S_0} = \bigoplus_{i=1}^n S_0 e_i$ is free. For each admissible framing $\sq$, define its Cartier-lift matrix $A_\sq \in M_n(S_0)$ by $K_\sq(e_j) = \sum_{i=1}^n (A_\sq)_{ij} e_i$. Let $f : G^\star_X \xrightarrow{\sim} G^\star_Y$ be \emph{any} unnormalized equivalence in $\GrDAlg_{\F_2[\bar{t}]}$ (or $\GrAlg_{\E_2}(\F_2[\bar{t}])$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $f_0 := H^0(f^0) \in \Aut_{\F_2}(S_0)$ is an $\F_2$-algebra automorphism of $S_0$.
+\item $f_1 := H^1(f^1) : \Omega^1_{S_0} \xrightarrow{\sim} \Omega^1_{S_0}$ is an $f_0$-semilinear module isomorphism (not assumed equal to $\dd f_0$), represented by $M \in \GL_n(S_0)$ via $f_1(e_j) = \sum_i M_{ij} e_i$.
+\item Naturality of $Q_1 = P^0$ forces the Frobenius-semilinear $\sigma$-conjugacy law
+\begin{equation}
+\label{eq:sigma-conj}
+  A_Y \cdot M^{(2)} \;=\; M \cdot f_0(A_X), \qquad \text{where } (M^{(2)})_{ij} := (M_{ij})^2,
+\end{equation}
+and taking determinants gives the scalar invariant equation
+\begin{equation}
+\label{eq:det-conj}
+  \det(M)\cdot \det(A_Y) \;=\; f_0\bigl(\det(A_X)\bigr), \qquad \det(M) \in S_0^\times.
+\end{equation}
+\item If $S_0^\times = \{1\}$, then any equivalence $f : G^\star_X \xrightarrow{\sim} G^\star_Y$ in $\GrDAlg_{\F_2}$ or $\GrAlg_{\E_2}(\F_2)$ (not assumed $\F_2[\bar{t}]$-linear) sends $\bar{t} \mapsto c\bar{t}$ with $c \in S_0^\times = \{1\}$, so~\eqref{eq:sigma-conj}--\eqref{eq:det-conj} still hold verbatim.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $f$ preserves weights, $H^0(f^0)$ is an automorphism of $H^0(G^0) = S_0$, and $H^1(f^1)$ is an $f_0$-semilinear automorphism of $H^1(G^1) = \Omega^1_{S_0}$. By $\F_2[\bar{t}]$-linearity, $H^1(f^2)(\bar{t}\,\omega) = \bar{t}\,f_1(\omega)$. Applying $H^1(f^2) \circ Q_1^X = Q_1^Y \circ H^1(f^1)$ to $e_j$ yields
+\[
+  \bar{t}\sum_{k} f_0\bigl((A_X)_{kj}\bigr)\,f_1(e_k)
+  \;=\; \bar{t}\,K_Y\!\left(\sum_k M_{kj} e_k\right)
+  \;=\; \bar{t}\sum_{i,k} (A_Y)_{ik}\,M_{kj}^2\,e_i,
+\]
+which in matrix form is $M \cdot f_0(A_X) = A_Y \cdot M^{(2)}$. Taking determinants in characteristic $2$ gives $\det(A_Y)\det(M)^2 = \det(M) f_0(\det(A_X))$, and cancelling the unit $\det(M) \in S_0^\times$ yields~\eqref{eq:det-conj}. Part~(4) follows because $H^0(G^1) = \bar{t}\,S_0$ is a free $S_0$-module of rank $1$.
+\end{proof}
+
+\subsection{The four-chart atlas and the all-weights mod-$2$ equivalence on $S_{\mathrm{curved}}$}
+We test Theorem~\ref{thm:sigma-conj} across four benchmark smooth $\Z_2$-charts:
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em]
+\item \textbf{Affine line $\A^1_{\Z_2}$:} $S = \Z_2[x]$, $X = x$, $Y = x + 1$. Here $f_0(x) = x + 1$ with $M = (1)$ solves~\eqref{eq:sigma-conj} and induces an unnormalized equivalence $G^\star_X \simeq G^\star_Y$ (similarly for the shear $(x+y,y)$ on $\A^2$).
+\item \textbf{1D \'etale localization $S_{\mathrm{loc}}$:} $S_{\mathrm{loc}} = \Z_2[x, (1+2x)^{-1}]$, $X = x$, $Z = x + x^2$. Here $S_0 = \F_2[x]$, $S_0^\times = \{1\}$, $\Aut_{\F_2}(S_0) = \{\id, x \mapsto x+1\} \cong \Z/2\Z$, $\det(A_X) = x$ ($\deg = 1$), and $\det(A_Z) = x + x^2$ ($\deg = 2$). Because every $f_0 \in \Aut_{\F_2}(S_0)$ preserves polynomial degree,~\eqref{eq:det-conj} has \emph{no solution}.
+\item \textbf{Curved genus-$1$ elliptic curve $S_E$:}
+\[
+  S_E \;=\; \bigl(\Z_2[x,y]/(y^2 + y - x^3 - x)\bigr)\bigl[(2y+1)^{-1}(1+2x)^{-1}\bigr], \qquad X = x,\quad Z = x + x^2.
+\]
+Its mod-$2$ fibre $S_{0,E} = \F_2[x,y]/(y^2 + y + x^3 + x) = \mathcal{O}(E\setminus\{\infty\})$ is the smooth projective elliptic curve $E/\F_2$ punctured at $\infty$. Every unit $u \in S_{0,E}^\times$ has divisor supported at $\infty$ of degree $0$, hence $S_{0,E}^\times = \{1\}$. Every $f_0 \in \Aut_{\F_2}(S_{0,E})$ extends to $E$ fixing $\infty$ and preserves the pole order $-v_\infty$ ($v_\infty(x) = -2$, $v_\infty(y) = -3$), forcing $f_0(x) = x + r$ and $f_0(y) = y + rx + s$ ($r,s \in \F_2$), so $\Aut_{\F_2}(S_{0,E}) \cong \Z/4\Z$. Since $-v_\infty(\det A_X) = -v_\infty(x) = 2 \neq 4 = -v_\infty(x+x^2) = -v_\infty(\det A_Z)$,~\eqref{eq:det-conj} has \emph{no solution}.
+\item \textbf{2D curved Artin--Schreier chart $S_{\mathrm{curved}}$:}
+\begin{gather*}
+  S_{\mathrm{curved}} \;=\; \Z_2\bigl[x, y, z, (2z-1)^{-1}, (2z+y-1)^{-1}\bigr]/(z^2 - z - xy), \\
+  X = (x,y), \qquad U = (u,y), \qquad u := x + z.
+\end{gather*}
+Its mod-$2$ fibre is $S_0 = \F_2[x, y, (1+y)^{-1}, z]/(z^2 + z + xy)$, with unit group $S_0^\times = \{(1+y)^k : k \in \Z\} \cong \Z$ and automorphism group $\Aut_{\F_2}(S_0) \cong (R_y \rtimes \Z) \rtimes (\Z/2\Z)$ (where $R_y := \F_2[y,(1+y)^{-1}]$ and $\tau : (x,y,z) \mapsto (x,y,z+1)$ is the Artin--Schreier involution).
+\end{enumerate}
+
+\begin{theorem}[Cardinality-$4$ $\sigma$-conjugacy classification and all-weights mod-$2$ equivalence on $S_{\mathrm{curved}}$]
+\label{thm:curved-psi}
+On $S_{\mathrm{curved}}$ with $X = (x,y)$ and $U = (x+z, y)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item The $\sigma$-conjugacy equation~\eqref{eq:sigma-conj} in $\Aut_{\F_2}(S_0) \times \GL_2(S_0)$ has \textbf{exact cardinality $4$}: two derivation-compatible pairs $(f_0, \dd f_0)$ and $(f_0 \circ \tau, \dd(f_0 \circ \tau))$, where
+\begin{equation}
+\label{eq:f0-def}
+  f_0(x) = \frac{x+z}{(1+y)^2}, \qquad f_0(y) = y, \qquad f_0(z) = \frac{z}{1+y}, \qquad \dd f_0 = \begin{pmatrix} (1+y)^{-1} & 0 \\ x(1+y)^{-2} & 1 \end{pmatrix},
+\end{equation}
+and two non-derivation pairs (arising from composing with the involution $\iota : (x,y,z) \mapsto ((1+y)x, y/(1+y), z)$).
+\item $f_0$ lifts to an exact $\Z_2$-algebra automorphism $F_0^+$ of the $2$-adic completion $\widehat{S}_{\mathrm{curved}}$ carrying $X = (x,y)$ to $X' = \bigl(\frac{x+z}{(1-y)^2}, y\bigr)$, whose toric Frobenius lift satisfies $\varphi_{X'}(u') - \varphi_U(u') = \frac{4 u^2 y}{(1-y)^4(1+y)^2} \equiv 0 \pmod{4}$.
+\item Passing to the associated graded modulo $2$, the induced map of cosimplicial graded rings produces an explicit \textbf{all-weights equivalence}
+\[
+  \Psi \;:=\; \Phi \circ (f_0)_* \;:\; \gr^\star_{\qHdg}(q\widehat{D}^\bullet_X)/2 \;\xrightarrow{\;\sim\;}\; \gr^\star_{\qHdg}(q\widehat{D}^\bullet_U)/2
+\]
+(and a second equivalence $\Psi \circ \tau_*$). Under $\mathrm{R1\text{-}alg}$, totalizing yields an unnormalized equivalence $\Tot(\Psi) : G^\star_X \xrightarrow{\;\sim\;} G^\star_U$ in $\GrDAlg_{\F_2[\bar{t}]}$ across all weights.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~\emph{Units and automorphisms of $S_0$.} In the UFD $\F_2[y,z][x]$, the polynomial $xy + (z^2+z)$ is linear in $x$ with $\gcd(y, z^2+z) = 1$, hence irreducible, so $S_0 \hookrightarrow S_0[y^{-1}] = R_y[y^{-1}][z]$ is injective. Thus $S_0^\times \subseteq \{y^m(1+y)^k\}$; since $S_0/(y) \cong \F_2[x,z]/(z^2+z) \neq 0$, $y \notin S_0^\times$, leaving $S_0^\times = \{(1+y)^k : k \in \Z\} \cong \Z$. Every $f \in \Aut_{\F_2}(S_0)$ sends $1+y \mapsto (1+y)^\varepsilon$ ($\varepsilon \in \{\pm 1\}$); composing with $\iota^\delta$ ($\delta \in \{0,1\}$, where $\iota(x) = (1+y)x$, $\iota(y) = y/(1+y)$, $\iota(z) = z$) reduces to $h \in \Aut_{R_y}(S_0)$. Over $K = \F_2(y)$, $S_0 \otimes_{R_y} K = K[z]$, so $h(z) = a z + b$ with $a \in R_y^\times = S_0^\times$ ($a = (1+y)^k$) and $b \in R_y$, and $h(x) = a^2 x + \frac{a^2+a}{y}z + \frac{b^2+b}{y}$ lies in $S_0$ automatically since $y \mid (a^2+a)$ and $y \mid (b^2+b)$ in $R_y$ whenever $b \in R_y$ (as $b(0) \in \F_2$). Thus $\Aut_{\F_2}(S_0) = \{h_{k,b} \circ \iota^\delta\} \cong (R_y \rtimes \Z) \rtimes (\Z/2\Z)$.
+
+Now compute the Cartier-lift matrices in the basis $(\dd x, \dd y)$: differentiating $z^2 + z = xy$ gives $\dd z = y\,\dd x + x\,\dd y$, so $\dd u = (1+y)\dd x + x\,\dd y$ and $\dd x = (1+y)^{-1}(\dd u + x\,\dd y)$, yielding
+\[
+  A_X = \begin{pmatrix} x & 0 \\ 0 & y \end{pmatrix}, \qquad
+  A_U = \begin{pmatrix} \frac{x+z}{1+y} & 0 \\ \frac{(x+z)x + x^2 y}{(1+y)^2} & y \end{pmatrix}, \qquad
+  \det(A_X) = xy, \qquad \det(A_U) = \frac{(x+z)y}{1+y}.
+\]
+In the determinant equation~\eqref{eq:det-conj}, $\det(M) = (1+y)^r$ for some $r \in \Z$, so $(1+y)^{r-1}(x+z)y = f(x)f(y)$. Comparing $z$-degrees and $y$-valuations on $f = h_{k,b}\circ\iota^\delta$ forces $k = -1$ (so $a = (1+y)^{-1}$) and $b \in \{0,1\}$ (corresponding to $f_0$ and $f_0 \circ \tau$ when $\delta = 0$, and $f_0\circ\iota$, $f_0\circ\tau\circ\iota$ when $\delta = 1$), with $r = -1$ when $\delta = 0$. For each of these $4$ automorphisms, substituting into $A_U M^{(2)} = M f(A_X)$ uniquely determines the lower-triangular matrix $M \in \GL_2(S_0)$ (for $f_0$, $M = \dd f_0$ as in~\eqref{eq:f0-def} directly satisfies $A_U M^{(2)} = M f_0(A_X)$), giving exact cardinality $4$.
+
+(2)~Over $\widehat{S}_{\mathrm{curved}}$, setting $F_0^+(y) = y$, $F_0^+(z) = \frac{z}{1-y}$ and $F_0^+(x) = \frac{x+z}{(1-y)^2}$, the relation $(F_0^+(z))^2 - F_0^+(z) = \frac{z^2 - z(1-y)}{(1-y)^2} = \frac{y(x+z)}{(1-y)^2} = F_0^+(x)F_0^+(y)$ verifies $F_0^+ \in \Aut_{\Z_2}(\widehat{S}_{\mathrm{curved}})$ on the nose. Since $\varphi_{X'}(u') = (u')^2 = \frac{u^2}{(1-y)^4}$ while $\varphi_U(u') = \frac{\varphi_U(u)}{(1-\varphi_U(y))^2} = \frac{u^2}{(1-y^2)^2}$, their difference is
+\[
+  \varphi_{X'}(u') - \varphi_U(u') \;=\; u^2\left(\frac{1}{(1-y)^4} - \frac{1}{(1-y)^2(1+y)^2}\right) \;=\; \frac{4 u^2 y}{(1-y)^4(1+y)^2} \;\equiv\; 0 \pmod 4.
+\]
+
+(3)~In every cosimplicial degree $n \ge 0$, all $n+1$ structure maps $\widehat{S}_{\mathrm{curved}} \to \gr^0(q\widehat{D}^n_U)$ coincide with $\id$, and $\gr^\star_{\qHdg}(q\widehat{D}^n_U) \cong H_U^{\otimes_{\widehat{S}} n}$ is the cobar complex of the graded commutative Hopf algebra $H_U = \gr^\star_{\qHdg}(q\widehat{D}^1_U)$ with Chu--Vandermonde comultiplication $d_1(g_{m,u}) = \sum_{a+b=m} g_{a,u}^{(01)} g_{b,u}^{(12)}$ and homogeneous multiplication $g_{m_1,u}\cdot g_{m_2,u} = \sum_k c_{m_1,m_2,k} g_{k,u} (t u_0)^{m_1+m_2-k}$. Modulo $2$, $u' = (1+y)^{-2} u$ satisfies $a_{u'} = (1+y_0)^{-2} a_u$ in $\gr^1/2$ because $\dd((1+y)^{-2}) = 0$ in characteristic $2$. Hence rescaling $g_{m,u'}^{(r,s)} \mapsto (1+y_0)^{-2m} g_{m,u}^{(r,s)}$ and $g_{n,y'}^{(r,s)} \mapsto g_{n,y}^{(r,s)}$ respects both multiplication and every cosimplicial face/degeneracy map, giving a strict isomorphism $\Phi : \gr^\star_{\qHdg}(q\widehat{D}^\bullet_{X'})/2 \xrightarrow{\sim} \gr^\star_{\qHdg}(q\widehat{D}^\bullet_U)/2$. Composing with $(f_0)_* : \gr^\star_{\qHdg}(q\widehat{D}^\bullet_X)/2 \xrightarrow{\sim} \gr^\star_{\qHdg}(q\widehat{D}^\bullet_{X'})/2$ yields $\Psi = \Phi \circ (f_0)_*$, and under $\mathrm{R1\text{-}alg}$ totalization gives $\Tot(\Psi) : G^\star_X \xrightarrow{\sim} G^\star_U$ in $\GrDAlg_{\F_2[\bar{t}]}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The Four-Chart Atlas for unnormalized equivalences $G^\star_X \xrightarrow{\sim} G^\star_Y$ in $\GrDAlg_{\F_2[\bar{t}]}$ (assuming $\mathrm{R1\text{-}alg}$ and $\mathrm{R1\text{-}op}$).}
+\label{tab:atlas}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{2.3cm}p{2.6cm}p{0.8cm}p{2.6cm}p{2.8cm}p{3.4cm}@{}}
+\toprule
+Chart $S$ & Framing pair & $S_0^\times$ & $\Aut_{\F_2}(S_0)$ & $\sigma$-conj.\ solutions & $\Equiv_{\GrDAlg}(G^\star_X, G^\star_Y)$ \\
+\midrule
+$\A^1_{\Z_2}$ & $(x, x+1)$ & $\{1\}$ & $\Z/2\Z$ & Nonempty & Nonempty (via $x \mapsto x+1$) \\
+$S_{\mathrm{loc}}$ & $(x, x+x^2)$ & $\{1\}$ & $\Z/2\Z$ & $\varnothing$ ($\deg 1 \neq 2$) & $\varnothing$ (even over $\F_2$) \\
+$S_E$ (genus $1$) & $(x, x+x^2)$ & $\{1\}$ & $\Z/4\Z$ & $\varnothing$ ($-v_\infty$: $2 \neq 4$) & $\varnothing$ (even over $\F_2$) \\
+$S_{\mathrm{curved}}$ (2D) & $(x,y)$ vs.\ $(x+z,y)$ & $\Z$ & $(R_y \rtimes \Z)\rtimes C_2$ & Exact card.\ $4$ & \textbf{Nonempty} (all weights, Thm.~\ref{thm:curved-psi}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Sharp boundary between mod-$2$ and integral $q$-PD]
+Although $\varphi_{X'} \equiv \varphi_U \pmod 4$ on $S_{\mathrm{curved}}$, at the integral $q$-PD level with $W_i := 1 - y_i$ we have the exact remainder
+\[
+  W_0^4 W_1^4\,a_{u'}(a_{u'} - t u_0') \;\equiv\; 4 u_0^2(1 + y_0^2)\,a_y \;\neq\; 0 \pmod{2+t,\; a_u^2 - t u_0 a_u,\; a_y^2 - t y_0 a_y},
+\]
+so $g_{2,u'}$ does not lie naively in $q\widehat{D}^1_U$. In \S\ref{sec:rigidity} we show that this integral discrepancy reflects a genuine mod-$4$ operadic obstruction in $\FilAlg_{\E_\infty}$ and $\FilAlg_{\E_2}^{\mathrm{aug}}$.
+\end{remark}
+
+% ============================================================================
+\section{Cartier-Lift Coherence, Universal $q$-PD Triple Identities, and the Cosimplicial $2$-Adic Pole}
+\label{sec:cartier}
+% ============================================================================
+
+\subsection{Algebraic Cartier-lift coherence}
+Every admissible \'etale framing $X = (X_1,\dots,X_n)$ on a smooth $\Z_2$-algebra $S$ determines a unique mod-$4$ Frobenius lift $\phi_X : S/4S \to S/4S$ sending $X_i \mapsto X_i^2$. Given two admissible framings $X, Y$, the Frobenius-lift difference
+\[
+  \psi_{XY}(u) \;:=\; \frac{\phi_Y(u) - \phi_X(u)}{2} \bmod 2 \;\in\; S_0
+\]
+is a Frobenius-semilinear derivation $S_0 \to S_0$, hence factors uniquely as $\psi_{XY}(u) = \tilde{h}_{XY}(\dd u)$ for a Frobenius-semilinear map $\tilde{h}_{XY} : \Omega^1_{S_0} \to S_0$.
+
+\begin{proposition}[Algebraic Cartier-lift coherence]
+\label{prop:cartier-coh}
+For every smooth $\Z_2$-algebra $S$ and every triple of admissible framings $X, Y, Z$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Since $\frac{1}{2}\dd(\phi_X(u)) \equiv K_X(\dd u) \pmod 2$ for every $u \in S$, we have $\dd\bigl(\tilde{h}_{XY}(\omega)\bigr) = K_Y(\omega) - K_X(\omega)$ for all $\omega \in \Omega^1_{S_0}$.
+\item The strict on-the-nose cocycle identity $\tilde{h}_{XY} + \tilde{h}_{YZ} - \tilde{h}_{XZ} = 0$ holds in $S_0$.
+\item By Cartier's degree-$0$ theorem $\ker(\dd : S_0 \to \Omega^1_{S_0}) = S_0^2$, the induced class $h_{XY} := [\tilde{h}_{XY}] : \Omega^1_{S_0} \to S_0/S_0^2$ is uniquely determined by $\dd h_{XY} = K_Y - K_X$, depends only on the mod-$2$ \'etale coordinates (shifting $X_i \mapsto X_i + 2g_i$ shifts $\tilde{h}_{XY}$ by $g_i^2 \in S_0^2$), is strictly natural under \'etale base change, and satisfies $h_{XY} + h_{YZ} - h_{XZ} = 0$ in $S_0/S_0^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $\sq_X : \Z_2[X_1,\dots,X_n] \to S$ is \'etale, the map $\phi_X(X_i) = X_i^2$ extends uniquely to an endomorphism $\phi_X$ of $S/4S$ lifting Frobenius mod~$2$. For any $u,v \in S$, writing $\phi_Y(u) = \phi_X(u) + 2\psi_{XY}(u)$ mod~$4$ gives $\psi_{XY}(uv) = u^2\psi_{XY}(v) + v^2\psi_{XY}(u)$ mod~$2$, so $\psi_{XY}$ is a Frobenius-semilinear derivation and factors uniquely through $\tilde{h}_{XY} : \Omega^1_{S_0} \to S_0$.
+
+(1)~For $u = X_j$, $\frac{1}{2}\dd(\phi_X(X_j)) = X_j\dd X_j = K_X(\dd X_j)$. Since both $u \mapsto \frac{1}{2}\dd(\phi_X(u)) \bmod 2$ and $u \mapsto K_X(\dd u)$ are Frobenius-semilinear derivations $S_0 \to \Omega^1_{S_0}$ agreeing on the \'etale coordinates $X_j$, they coincide identically on $S$. Taking $\frac{1}{2}\dd$ of $\phi_Y(u) - \phi_X(u) = 2\tilde{h}_{XY}(\dd u)$ yields $\dd(\tilde{h}_{XY}(\dd u)) = K_Y(\dd u) - K_X(\dd u)$, and $\F_2$-linearity extends this to all $\omega \in \Omega^1_{S_0}$.
+
+(2)~Telescoping $(\phi_Y - \phi_X) + (\phi_Z - \phi_Y) - (\phi_Z - \phi_X) = 0$ in $2S/4S$ and dividing by $2$ gives $\psi_{XY} + \psi_{YZ} - \psi_{XZ} = 0$, hence $\tilde{h}_{XY} + \tilde{h}_{YZ} - \tilde{h}_{XZ} = 0$.
+
+(3)~If $h, h' : \Omega^1_{S_0} \to S_0$ both satisfy $\dd h = \dd h' = K_Y - K_X$, then $h - h'$ takes values in $\ker(\dd : S_0 \to \Omega^1_{S_0}) = S_0^2$ (by Cartier's theorem for the smooth $\F_2$-algebra $S_0$). Replacing $X_i$ by $X_i' = X_i + 2g_i$ yields $\phi_{X'}(X_i) \equiv (X_i+2g_i)^2 - 2\phi_{X'}(g_i) \equiv X_i^2 - 2g_i^2 \pmod 4$, shifting $\tilde{h}_{XY}$ by $g_i^2 \in S_0^2$. Naturality under \'etale base change and the cocycle identity in $S_0/S_0^2$ follow directly from~(2).
+\end{proof}
+
+\subsection{Universal exact integral $q$-PD triple-overlap identities}
+For three admissible framings $X, Y, Z$ on $S$, form $P^0_{XYZ} := \widehat{S}_X \widehat{\otimes} \widehat{S}_Y \widehat{\otimes} \widehat{S}_Z \twoheadrightarrow \widehat{S}$, its \v{C}ech nerve $P^\bullet_{XYZ}$, and its degreewise $(2,t)$-completed $q$-PD envelope $q\widehat{D}^\bullet_{XYZ}$. By Bhatt--Scholze~\cite[Theorem~16.22]{BS}, all span and face inclusions into $q\widehat{D}^\bullet_{XYZ}$ are unfiltered $\DAlg$ equivalences. For any $a \in \widehat{S}$, set
+\[
+  u_{XY} := 1\otimes a\otimes 1 - a\otimes 1\otimes 1,\quad
+  u_{YZ} := 1\otimes 1\otimes a - 1\otimes a\otimes 1,\quad
+  u_{XZ} := 1\otimes 1\otimes a - a\otimes 1\otimes 1 = u_{XY} + u_{YZ}
+\]
+in the kernel ideal $J^0_{XYZ}$.
+
+\begin{theorem}[Universal exact integral $q$-PD triple-overlap identities]
+\label{thm:triple-qpd}
+In $q\widehat{D}^0_{XYZ}$, for every smooth $\Z_2$-algebra $S$, every triple of admissible framings $(X,Y,Z)$, and every $a \in \widehat{S}$, the following four identities hold unconditionally (summarized in Table~\ref{tab:triple}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{Strict Bhatt--Scholze prism-generator cocycle:}
+\[
+  \gamma_{q,2}^{\mathrm{BS}}(u_{XY}) + \gamma_{q,2}^{\mathrm{BS}}(u_{YZ}) - \gamma_{q,2}^{\mathrm{BS}}(u_{XZ}) \;=\; \frac{\phi_{XYZ}(u_{XY} + u_{YZ} - u_{XZ})}{2+t} \;=\; 0.
+\]
+\item \textbf{Exact $\delta$-defect:} From the universal $p=2$ $\delta$-ring identity $\delta(u+v) = \delta(u) + \delta(v) - uv$,
+\[
+  \delta_{XYZ}(u_{XY}) + \delta_{XYZ}(u_{YZ}) - \delta_{XYZ}(u_{XZ}) \;=\; u_{XY}\,u_{YZ} \;\in\; (J^0_{XYZ})^2,
+\]
+so applying the multiplication $\mu : q\widehat{D}^0_{XYZ} \to \widehat{S}$ realizes $H_{XY} + H_{YZ} - H_{XZ} = 0$ strictly in $\widehat{S}$.
+\item \textbf{Exact integral scaled $q$-PD cocycle (without denominators):}
+\[
+  \gamma_{q,2}(u_{XZ}) - \gamma_{q,2}(u_{XY}) - \gamma_{q,2}(u_{YZ}) \;=\; \frac{2 u_{XY} u_{YZ} + t u_{XY} u_{YZ}}{2+t} \;=\; u_{XY}\,u_{YZ} \;\in\; \Fil^2_{\mathrm{int}}\,q\widehat{D}^0_{XYZ}.
+\]
+The factor $(2+t)$ cancels identically, giving $[\gamma_{q,2}(u_{XY})] + [\gamma_{q,2}(u_{YZ})] - [\gamma_{q,2}(u_{XZ})] = 0$ in $\gr^1_{\mathrm{int}}(q\widehat{D}^0_{XYZ})$.
+\item \textbf{Strict mod-$2$ $0$-cochain coboundary cocycle:} Since $u_{XZ}^2 - u_{XY}^2 - u_{YZ}^2 = 2 u_{XY} u_{YZ} \in 2\,\Fil^2_{\mathrm{int}}$,
+\[
+  [u_{XY}^2] + [u_{YZ}^2] - [u_{XZ}^2] \;=\; 0 \qquad \text{in } \gr^2_{\mathrm{int}}\bigl(q\widehat{D}^0_{XYZ}\bigr)/2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $q\widehat{D}^0_{XYZ}$ is $(2+t)$-torsion-free and $u_{XZ} = u_{XY} + u_{YZ}$, additivity of the ring endomorphism $\phi_{XYZ}$ gives $\phi_{XYZ}(u_{XY}) + \phi_{XYZ}(u_{YZ}) - \phi_{XYZ}(u_{XZ}) = 0$, proving~(1) upon dividing by $\qint{2} = 2+t$. For~(2), $\phi_{XYZ}(u) = u^2 + 2\delta_{XYZ}(u)$ applied to $u = u_{XY} + u_{YZ}$ yields $2(\delta_{XYZ}(u_{XY}+u_{YZ}) - \delta_{XYZ}(u_{XY}) - \delta_{XYZ}(u_{YZ})) = -2u_{XY}u_{YZ}$, and $2$-torsion-freeness gives $\delta_{XYZ}(u_{XY}) + \delta_{XYZ}(u_{YZ}) - \delta_{XYZ}(u_{XZ}) = u_{XY} u_{YZ}$; since $u_{XY}, u_{YZ} \in \ker(\mu)$, applying $\mu$ kills $u_{XY} u_{YZ}$. For~(3), recall $\gamma_{q,2}(u) = (u^2 - t\delta_{XYZ}(u))/(2+t)$. Using $u_{XZ}^2 - u_{XY}^2 - u_{YZ}^2 = 2u_{XY}u_{YZ}$ and~(2),
+\[
+  (2+t)\bigl(\gamma_{q,2}(u_{XZ}) - \gamma_{q,2}(u_{XY}) - \gamma_{q,2}(u_{YZ})\bigr) \;=\; 2u_{XY}u_{YZ} + t u_{XY} u_{YZ} \;=\; (2+t)\,u_{XY}u_{YZ}.
+\]
+Cancelling the non-zerodivisor $(2+t)$ gives~(3), and since $u_{XY}u_{YZ} \in \Fil^2_{\mathrm{int}}$, the defect vanishes in $\gr^1_{\mathrm{int}}$. Part~(4) is immediate from $u_{XZ}^2 - u_{XY}^2 - u_{YZ}^2 = 2 u_{XY} u_{YZ} \in 2\,\Fil^2_{\mathrm{int}}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Universal exact integral $q$-PD triple-overlap identities in $q\widehat{D}^0_{XYZ}$ (Theorem~\ref{thm:triple-qpd}).}
+\label{tab:triple}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l@{\;\;}l@{\;\;}p{4.8cm}@{}}
+\toprule
+Part & Exact identity in $q\widehat{D}^0_{XYZ}$ & Consequence \\
+\midrule
+(1) & $\gamma_{q,2}^{\mathrm{BS}}(u_{XY}) + \gamma_{q,2}^{\mathrm{BS}}(u_{YZ}) - \gamma_{q,2}^{\mathrm{BS}}(u_{XZ}) = 0$ & Strict prism-generator cocycle \\
+(2) & $\delta_{XYZ}(u_{XY}) + \delta_{XYZ}(u_{YZ}) - \delta_{XYZ}(u_{XZ}) = u_{XY} u_{YZ}$ & $\mu$-image realizes $H_{XY}+H_{YZ}-H_{XZ}=0$ \\
+(3) & $\gamma_{q,2}(u_{XZ}) - \gamma_{q,2}(u_{XY}) - \gamma_{q,2}(u_{YZ}) = u_{XY} u_{YZ}$ & $(2+t)$ cancels; cocycle in $\gr^1_{\mathrm{int}}$ \\
+(4) & $u_{XZ}^2 - u_{XY}^2 - u_{YZ}^2 = 2 u_{XY} u_{YZ}$ & Strict cocycle in $\gr^2_{\mathrm{int}}/2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Non-invertibility of span inclusions and the unconditional mod-$t^2$ $2$-adic pole}
+Equip $q\widehat{D}^\bullet_\sq$ with the multiplicative intrinsic rational-intersection filtration
+\[
+  \Fil^r_{\mathrm{int}}(q\widehat{D}^n_\sq) \;:=\; q\widehat{D}^n_\sq \cap (J^n_\sq, t)^r \cdot \bigl(q\widehat{D}^n_\sq \otimes_{\Z_2}\Q_2\bigr) \qquad (r \ge 0).
+\]
+Although the span inclusions $\iota_X : q\widehat{D}^\bullet_X \to q\widehat{D}^\bullet_{XY}$ and $\iota_Y : q\widehat{D}^\bullet_Y \to q\widehat{D}^\bullet_{XY}$ are unfiltered equivalences and support relative operation coherence on the $\Delta^2$-shaped cospan diagram $G^\star_X \to G^\star_{XY} \leftarrow G^\star_Y \to G^\star_{XYZ}$ without inverting any map, they fail to be invertible in any bounded-defect filtered category.
+
+\begin{theorem}[Unbounded filtration-defect non-invertibility of $\iota_X, \iota_Y$]
+\label{thm:span-noninv}
+Let $S$ be smooth over $\Z_2$ with admissible framings $X, Y$ such that $H_{XY}(\dd a) = \bar{h} \neq 0$ in $S_0$ (with $u_a := 1\otimes a - a\otimes 1 \in J^0_{XY}$ and $h := \mu(\delta_{XY}(u_a)) \in \widehat{S}$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Integrally for every $k \ge 1$, $H^0(\gr^k_{\mathrm{int}}(\iota_X))$ sends the $2$-primitive class $\bar{t}^k h^k \in \bar{t}^k \widehat{S}$ to $(-2)^k[\gamma_{q,2}(u_a)^k] \in 2^k H^0(\gr^k_{\mathrm{int}}(q\widehat{D}^\bullet_{XY}))$, and annihilates $\bar{t}^k \bar{h}^k$ modulo $2$.
+\item For every integer $d \ge 0$, taking $k = 2^m > d$ and $\alpha_m := t^k h^k$, the class $[\alpha_m]$ is a nonzero $0$-cocycle in $\cofib(\Fil^{2k}_{\mathrm{int}}/2 \to \Fil^k_{\mathrm{int}}/2)$ on $q\widehat{D}^\bullet_X$ surviving the defect-$d$ shift, whereas
+\[
+  \iota_X(\alpha_m) \;=\; \bigl(-2\gamma_{q,2}(u_a) + w(u_a)\bigr)^k \;\in\; \Fil^{2k}_{\mathrm{int}}(q\widehat{D}^0_{XY}) + 2\,\Fil^k_{\mathrm{int}}(q\widehat{D}^0_{XY})
+\]
+vanishes identically at the cochain level. Hence $\iota_X, \iota_Y$ admit \textbf{no} left inverse of filtration defect $\le d$, even in the bounded-defect filtered module category $\mathrm{FilMod}_{\mathrm{def}\le d}$.
+\item Under $\mathrm{R1\text{-}alg}$ and $\mathrm{R1\text{-}op}$, for \emph{any} alternative filtration on $q\widehat{D}^\bullet_{XY}$, invertibility of both $\iota_X$ and $\iota_Y$ in $\FilDAlg$ would yield a normalized equivalence $G^\star_X \simeq G^\star_Y$, contradicting $K_Y \neq K_X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Multiplying $\gamma_{q,2}(u_a) = (u_a^2 - t\delta_{XY}(u_a))/(2+t) \in \Fil^1_{\mathrm{int}}(q\widehat{D}^0_{XY})$ by $(2+t)$ and rearranging around $h = \mu(\delta_{XY}(u_a))$ yields the exact integral identity in $q\widehat{D}^0_{XY}$:
+\begin{equation}
+\label{eq:th-2gamma}
+  t\,h + 2\,\gamma_{q,2}(u_a) \;=\; w(u_a), \qquad w(u_a) \;:=\; u_a^2 - t\,\gamma_{q,2}(u_a) - t\bigl(\delta_{XY}(u_a) - h\bigr).
+\end{equation}
+Since $u_a \in J^0_{XY} \subseteq \Fil^1_{\mathrm{int}}$, $\gamma_{q,2}(u_a) \in \Fil^1_{\mathrm{int}}$, and $\delta_{XY}(u_a) - h \in J^0_{XY} \subseteq \Fil^1_{\mathrm{int}}$, we have $w(u_a) \in \Fil^2_{\mathrm{int}}(q\widehat{D}^0_{XY})$.
+
+(1)~Raising~\eqref{eq:th-2gamma} to the $k$-th power gives $(th)^k = (-2\gamma_{q,2}(u_a) + w(u_a))^k \equiv (-2)^k \gamma_{q,2}(u_a)^k \pmod{\Fil^{k+1}_{\mathrm{int}}}$. Applying $d^1 - d^0$ to $th \in \Fil^1_{\mathrm{int}}$ lies in $t J^1_{XY} \subseteq \Fil^2_{\mathrm{int}}$, so $2(d^1 - d^0)(\gamma_{q,2}(u_a)) \in \Fil^2_{\mathrm{int}}$ and by $2$-torsion-freeness $[\gamma_{q,2}(u_a)^k] \in H^0(\gr^k_{\mathrm{int}}(q\widehat{D}^\bullet_{XY}))$. Reducing modulo $2$ kills $(-2)^k$ and hence sends $\bar{t}^k \bar{h}^k \mapsto 0$.
+
+(2)~For $k = 2^m > d$, every intermediate binomial coefficient $\binom{2^m}{j}$ ($0 < j < 2^m$) is even, so
+\[
+  \iota_X(\alpha_m) \;=\; \bigl(-2\gamma_{q,2}(u_a) + w(u_a)\bigr)^{2^m} \;\equiv\; w(u_a)^{2^m} \pmod{2\,\Fil^k_{\mathrm{int}}(q\widehat{D}^0_{XY})}.
+\]
+Because $w(u_a) \in \Fil^2_{\mathrm{int}}$, $w(u_a)^{2^m} \in \Fil^{2k}_{\mathrm{int}}$, so $\iota_X(\alpha_m) = 0$ in $\cofib(\Fil^{2k}_{\mathrm{int}}/2 \to \Fil^k_{\mathrm{int}}/2)$. On the other hand, on $q\widehat{D}^\bullet_X$, $\alpha_m = t^k h^k$ satisfies $(d^1 - d^0)(\alpha_m) \in t^k J^1_X \subseteq \Fil^{k+1}_{\mathrm{int}}$ and its image in $\Fil^k_{\mathrm{int}}/\Fil^{k+d+1}_{\mathrm{int}} \bmod 2$ is nonzero since $k + d < 2k$ and $\bar{h}^{2^m} \neq 0$ in the reduced smooth $\F_2$-algebra $S_0$. Any left inverse of filtration defect $\le d$ would map $\iota_X(\alpha_m) = 0$ back to the nonzero class of $\alpha_m$ in $\Fil^k/\Fil^{k+d+1} \bmod 2$, a contradiction.
+
+(3)~If both $\iota_X$ and $\iota_Y$ were equivalences in $\FilDAlg$ for some filtration on $q\widehat{D}^\bullet_{XY}$, then $\iota_Y^{-1}\circ\iota_X$ would induce a normalized equivalence $G^\star_X \xrightarrow{\sim} G^\star_Y$ in $\GrDAlg_{\F_2[\bar{t}]}$, forcing $K_Y = K_X$ by Theorem~\ref{thm:sigma-conj}.
+\end{proof}
+
+Even more sharply, dropping filtrations altogether at the strict cosimplicial mod-$t^2$ level produces an unconditional $2$-adic pole obstruction.
+
+\begin{theorem}[Unconditional mod-$t^2$ cosimplicial $2$-adic pole obstruction]
+\label{thm:cosimp-pole}
+Let $S$ be smooth over $\Z_2$ with admissible framings $X, Y$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{Normalized case (unconditional no-go):} Suppose $f^\bullet : q\widehat{D}^\bullet_X/t^2 \to q\widehat{D}^\bullet_Y/t^2$ is a strict cosimplicial $\Z_2[t]/(t^2)$-algebra homomorphism with $f^0 \equiv \id_{\widehat{S}} \pmod t$, so $f^0(a) = a + t\,D(a) \pmod{t^2}$ for $D \in \Der_{\Z_2}(\widehat{S},\widehat{S})$. Then in $(q\widehat{D}^1_Y/t^2)\otimes_{\Z_2}\Q_2$, for every $a \in \widehat{S}$,
+\begin{equation}
+\label{eq:pole-id}
+  f^1\bigl(g_{2,X}(a)\bigr) - g_{2,Y}(a) - t\,a_Y\,\delta\bigl(D(a)\bigr) \;\equiv\; \frac{t}{2}\,\delta\bigl(\delta_Y(a) - \delta_X(a)\bigr) \pmod{t^2}.
+\end{equation}
+Projecting the $t$-coefficient to $\gr^1_{J^1_Y}(q\widehat{D}^1_Y/(2,t)) = \Omega^1_{S_0}$ kills $a_Y\delta(D(a)) \in (J^1_Y)^2$ and returns $\frac{1}{2}(K_Y(\dd a) - K_X(\dd a))$. Hence whenever $K_Y \neq K_X$ (all four charts in Table~\ref{tab:atlas}), the right-hand side of~\eqref{eq:pole-id} has $2$-adic valuation $-1$, so \textbf{no} normalized strict cosimplicial $\Z_2[t]/(t^2)$-algebra homomorphism $f^\bullet : q\widehat{D}^\bullet_X/t^2 \to q\widehat{D}^\bullet_Y/t^2$ exists, even unfiltered.
+\item \textbf{Unnormalized case:} If $f^0(a) = \sigma(a) + t\,D(a) \pmod{t^2}$ for $\sigma \in \Aut_{\Z_2}(\widehat{S})$, integrality of $f^1(g_{2,X}(a))$ modulo $t^2$ forces $\delta_Y(\sigma(a)_Y) \equiv \sigma(\delta_X(a_X)) \pmod 2$, whose $\gr^1_{J^1_Y}/2$-projection is $K_Y(\sigma_0(\dd a)) = \sigma_0(K_X(\dd a))$. In particular, on $S_{\mathrm{loc}}$ and $S_E$ for $(x, x+x^2)$, no strict cosimplicial $\Z_2[t]/(t^2)$-algebra isomorphism exists even unnormalized and unfiltered.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $\phi_X(a_1 - a_0) = (a_1^2 - a_0^2) + 2(\delta_X(a)_1 - \delta_X(a)_0) = a_X^2 + 2a_0 a_X + 2\delta(\delta_X(a))$ gives the universal $\delta$-identity $\delta_X(a_1 - a_0) = a_0(a_1 - a_0) + \delta(\delta_X(a))$, whence $\delta_Y(a_Y) - \delta_X(a_Y) = \delta(\delta_Y(a) - \delta_X(a))$. By cosimpliciality, $f^1(a_X) = a_Y + t\,\delta(D(a)) \pmod{t^2}$, so
+\[
+  (2+t)\,f^1\bigl(g_{2,X}(a)\bigr) \;=\; f^1\bigl(a_X^2 - t\,\delta_X(a_X)\bigr) \;\equiv\; a_Y^2 + 2t\,a_Y\delta(D(a)) - t\,\delta_X(a_Y) \pmod{t^2}.
+\]
+Substituting $a_Y^2 = (2+t)\,g_{2,Y}(a) + t\,\delta_Y(a_Y)$ and multiplying by $(2+t)^{-1} \equiv \frac{1}{2} - \frac{t}{4} \pmod{t^2}$ gives~\eqref{eq:pole-id}. Part~(2) follows by the same calculation with $\sigma$ carried through.
+\end{proof}
+
+% ============================================================================
+\section{Wagner's Assumption $3.2(\E_1)$ for Framed Smooth Algebras at $p = 2$}
+\label{sec:wagner-e1}
+% ============================================================================
+
+In~\cite[Example~6.7]{Wku}, Wagner constructs a spherical lift $\Sph_{S,\sq}$ of a framed smooth $A$-algebra $\sq : A[x_1,\dots,x_n] \to S$ by Lurie's \'etale lifting theorem~\cite[Theorem~7.5.4.3]{HA} and selects Assumption~$3.2(\E_2)$ at every prime $p$. At $p = 2$, however, Wagner's Theorem~4.12 is asserted to fail (\cite[\S4.2]{Wku}), and Theorem~4.14 extends the $p$-complete comparison to $p = 2$ only under Assumption~$3.2(\E_1)$. We verify that every framed smooth $A$-algebra satisfies $3.2(\E_1)$ at $p = 2$ (and every prime $p$), and separate fixed-framing cover independence from two-framing Witt-vector defects.
+
+\begin{theorem}[Verification of Wagner's $3.2(\E_1)$ for framed smooth algebras]
+\label{thm:wagner-e1}
+Let $A$ be a $p$-torsion-free base ring satisfying Wagner's Assumption~$3.1$ (e.g.\ $A = \Z_p$), and let $\sq : A[x_1,\dots,x_n] \to S$ be a framed smooth $A$-algebra. Define the $p$-completed root cover
+\[
+  S_\infty \;:=\; \Bigl(A\langle x_1^{1/p^\infty},\dots,x_n^{1/p^\infty}\rangle \otimes_{A\langle x_1,\dots,x_n\rangle} S\Bigr)^\wedge_p.
+\]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $S \to S_\infty$ is a $p$-quasi-syntomic cover: it is $p$-completely faithfully flat with free monomial basis $\{x^\alpha : \alpha \in (\Z[1/p]\cap[0,1))^n\}$ containing $1$, and its relative cotangent complex $L_{(S_\infty/p)/(S/p)} \simeq \Omega^1_{(S/p)/(A/p)}\otimes_{S/p}(S_\infty/p)[1]$ is concentrated in homological degree $1 \in [0,1]$.
+\item \textbf{Clause $3.2(\E_1)(a)$:} $S_\infty$ is relatively perfect over $A$, i.e.\ the relative Frobenius $F_{S_\infty/A} : (S_\infty/p)\otimes_{A/p,\phi}(A/p) \xrightarrow{\sim} S_\infty/p$ is an isomorphism.
+\item \textbf{Clause $3.2(\E_1)(b)$:} The \v{C}ech nerve $S_\infty^\bullet$ admits a $p$-complete connective $\E_\infty$-lift (a fortiori $\E_1$-lift)
+\[
+  \Sph_{S,\sq}^\wedge \;\longrightarrow\; \Sph_{S_\infty^\bullet} \;:=\; \bigl(\Sph_{S,\sq} \otimes_{\Sph_P} \Sph_{P_\infty^\bullet}\bigr)^\wedge_p \;\in\; \Alg_{\E_\infty}\bigl(\mathrm{Mod}_{\Sph_A}(\Sp)\bigr).
+\]
+\item \textbf{Fixed-framing cover independence:} Conditional on Wagner~\cite[Corollary~3.15, Corollary~3.21]{Wku}, for a \emph{fixed} framed spherical lift $\Sph_{S,\sq}$, the ad-hoc $(\E_1)$ even filtration $\lim_\Delta \tau_{\ge 2\star}\THH_\blacksquare(\ku_{S_\infty^\bullet}/\ku_A)$ is canonically equivalent to the $(\E_2)$ solid even filtration $\fil^\star_{\mathrm{ev}}\THH_\blacksquare(\ku_{S,\sq}/\ku_A)$ and is independent of the choice of spherical $(\E_1)$ cover.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $P := A\langle x_1,\dots,x_n\rangle$ and $P_\infty := A\langle x_1^{1/p^\infty},\dots,x_n^{1/p^\infty}\rangle$. Since $S$ is $p$-completely smooth over the $p$-torsion-free ring $A$, $S$ is $p$-torsion-free and $p$-quasi-lci over $A$ with $(L_{S/A})^\wedge_p \simeq \bigoplus_{i=1}^n S\,\dd x_i[0]$.
+
+(1)~The uncompleted colimit $P_\infty^{\mathrm{pre}} = \varinjlim_k A[x_1^{1/p^k},\dots,x_n^{1/p^k}]$ is a free $A[x_1,\dots,x_n]$-module with monomial basis $\mathcal{B} = \{x_1^{\alpha_1}\cdots x_n^{\alpha_n} : \alpha_i \in \Z[1/p]\cap[0,1)\}$ containing $1 = x^0$. Base-changing along $P \to S$ and reducing modulo $p$ shows that $S_\infty/p$ is a free $S/p$-module with basis $\mathcal{B}$, hence $S \to S_\infty$ is $p$-completely faithfully flat. Because $P \to S$ is $p$-completely \'etale, $L_{(S_\infty/p)/(S/p)} \simeq L_{(P_\infty/p)/(P/p)}\otimes_{P_\infty/p}(S_\infty/p)$. For the root extraction $P/p \to P_\infty/p$, the transitivity triangle for $A/p \to P/p \to P_\infty/p$ together with $L_{(P_\infty/p)/(A/p)} \simeq 0$ (relative perfection below) gives $L_{(P_\infty/p)/(P/p)} \simeq \Omega^1_{(P/p)/(A/p)}\otimes_{P/p}(P_\infty/p)[1]$, concentrated in homological degree $1 \in [0,1]$.
+
+(2)~On $P_\infty/p = (A/p)[x_1^{1/p^\infty},\dots,x_n^{1/p^\infty}]$, the relative Frobenius sends $x_i^{\alpha} \mapsto x_i^{p\alpha}$ and is manifestly bijective. Since $P/p \to S/p$ is \'etale, its relative Frobenius square is cocartesian, so the relative Frobenius of $S_\infty/p \cong (P_\infty/p)\otimes_{P/p}(S/p)$ over $A/p$ is an isomorphism as well.
+
+(3)~The monoid ring $\Sph_A[\mathbb{N}[1/p]^n]$ is a connective $\E_\infty$-$\Sph_A$-algebra lifting $P_\infty^{\mathrm{pre}}$; its $p$-completed \v{C}ech nerve $\Sph_{P_\infty^\bullet}$ over $\Sph_P = \Sph_A[\mathbb{N}^n]$ is $p$-complete and connective in every cosimplicial degree because each finite stage $P_k^m$ is a free $P$-module. Tensoring over $\Sph_P$ with the \'etale $\E_\infty$-lift $\Sph_{S,\sq}$~\cite[Theorem~7.5.4.3]{HA} and $p$-completing produces the required connective $\E_\infty$ spherical lift $\Sph_{S_\infty^\bullet}$ of $S_\infty^\bullet$.
+
+(4)~For fixed $\Sph_{S,\sq}$, the Postnikov bifiltration comparison of Wagner~\cite[Corollary~3.15]{Wku} identifies the ad-hoc even filtration of any spherical $(\E_1)$ cover $\Sph_{S_\infty^\bullet}$ with the totalization of the solid even filtration on $\THH_\blacksquare(\ku_{S_\infty^\bullet}/\ku_A)$, which agrees with $\fil^\star_{\mathrm{ev}}\THH_\blacksquare(\ku_{S,\sq}/\ku_A)$ by HKR quasi-syntomic descent~\cite[Corollary~3.21]{Wku}, independently of the chosen cover.
+\end{proof}
+
+\begin{proposition}[Two-framing separation via mod-$4$ Witt-vector defects]
+\label{prop:witt-defect}
+Over $A = \Z_2$, let $\sq_X, \sq_Z$ be two distinct \'etale framings on $S$. Although their mod-$2$ covers are canonically isomorphic as $S_0$-algebras,
+\[
+  S_{\infty,X}/2 \;\cong\; (S/2)_{\mathrm{perf}} \;\cong\; S_{\infty,Z}/2,
+\]
+and their $2$-adic rings are abstractly isomorphic to $W((S/2)_{\mathrm{perf}})$, the two $S$-algebra structure maps $i_X, i_Z : S \to W((S/2)_{\mathrm{perf}})$ differ already modulo $4$. Specifically:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item On $S_{\mathrm{loc}}$ and $S_E$ with $X = x$ and $Z = x + x^2$, exact length-$2$ Witt-vector arithmetic gives
+\[
+  i_X(Z) -_W i_Z(Z) \;=\; [x] +_W [x^2] -_W [x + x^2] \;=\; (0, x^3) \;=\; V(x^3) \;=\; 2[x^{3/2}] \;\neq\; 0 \quad\text{in } W_2\bigl((S/2)_{\mathrm{perf}}\bigr).
+\]
+\item On $S_{\mathrm{curved}}$ with $X = (x,y)$ and $U = (x+z,y)$ (where $z^2 - z = xy$), writing $u = x + z$, exact length-$2$ Witt-vector arithmetic gives $i_X(z) = (z, xyz)$ and
+\begin{align*}
+  i_X(u) -_W i_U(u) &\;=\; [x] +_W (z, xyz) -_W [x+z] \\
+  &\;=\; \bigl(0,\, xz(1+y)\bigr) \;=\; V\bigl(xz(1+y)\bigr) \;=\; 2\bigl[(xz(1+y))^{1/2}\bigr] \;\neq\; 0 \quad\text{in } W_2\bigl((S/2)_{\mathrm{perf}}\bigr).
+\end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $S_{\infty,X}$ is $2$-complete, $2$-torsion-free, and perfect modulo $2$, the universal property of Witt vectors gives a unique isomorphism $S_{\infty,X} \cong W((S/2)_{\mathrm{perf}})$ lifting the identity mod~$2$, under which $i_X(X_j) = [X_j]$ (the Teichm\"uller lift). In $W_2(R)$ for a perfect $\F_2$-algebra $R$, $(a_0,a_1) +_W (b_0,b_1) = (a_0+b_0,\, a_1+b_1+a_0b_0)$. Thus $[x] +_W [x^2] = (x,0) +_W (x^2,0) = (x+x^2, x^3)$, whereas $i_Z(Z) = [x+x^2] = (x+x^2, 0)$. Subtracting gives $(0, x^3) = V(x^3) = 2[x^{3/2}] \neq 0$. On $S_{\mathrm{curved}}$, write $i_X(z) = (z, a_1) \in W_2((S/2)_{\mathrm{perf}})$. Since $(a_0,a_1)\cdot_W (b_0,b_1) = (a_0b_0,\, a_0^2 b_1 + b_0^2 a_1)$ in $W_2(R)$, we have $i_X(z)^2 = (z^2, 0)$ and $i_X(xy) = [x]\cdot_W [y] = (xy, 0)$. Hence the defining relation $i_X(z)^2 = i_X(z) +_W i_X(xy)$ reads $(z^2, 0) = (z + xy,\, a_1 + xyz)$, forcing $a_1 = xyz$. Therefore $i_X(u) = [x] +_W (z, xyz) = (x+z,\, xz + xyz) = (x+z,\, xz(1+y))$, whereas $i_U(u) = [x+z] = (x+z, 0)$. Subtracting yields $(0,\, xz(1+y)) = V(xz(1+y)) = 2[(xz(1+y))^{1/2}]$, which is nonzero because $S_{\mathrm{curved}}/2$ is an integral domain and $x, z, 1+y \neq 0$.
+\end{proof}
+
+\begin{remark}[$p=2$ divided-power non-convergence]
+Legendre's formula $v_p(n!) = \frac{n - s_p(n)}{p - 1}$ shows that for $n = p^k$,
+\[
+  v_p\!\left(\frac{p^{p^k}}{(p^k)!}\right) \;=\; p^k - \frac{p^k - 1}{p - 1} \;=\; \begin{cases} 1, & p = 2, \\ \frac{(p-2)p^k + 1}{p-1} \to \infty, & p \ge 3. \end{cases}
+\]
+This failure of $2$-adic convergence of divided powers at $p = 2$ illustrates the Nygaard-versus-PD discrepancy cited by Wagner~\cite[\S4.2]{Wku} (referencing~\cite[Remark~0.5.3]{DR25}, which concerns~\cite[Theorem~0.5.1]{DR25}) when asserting that Theorem~4.12 fails at $p = 2$.
+\end{remark}
+
+% ============================================================================
+\section{The Mod-$2$ vs.\ Mod-$4$ Operadic Rigidity Hierarchy on $S_{\mathrm{curved}}$}
+\label{sec:rigidity}
+% ============================================================================
+
+By Theorem~\ref{thm:curved-psi}, the curved Artin--Schreier pair $(X, U)$ admits an explicit all-weights unnormalized equivalence $\Tot(\Psi) : G^\star_X \xrightarrow{\sim} G^\star_U$ in $\GrDAlg_{\F_2[\bar{t}]}$ (while Proposition~\ref{prop:filmod} below constructs normalized equivalences in $\Fil\mathrm{Mod}$ over $\Z_2\llbracket t\rrbracket$ and $(\Z/4)\llbracket t\rrbracket$). We now prove that this equivalence is \textbf{obstructed modulo $4$} at both $\E_\infty$ and augmented $\E_2$, while pointwise rigidity fails completely at $\E_1$.
+
+\begin{proposition}[Framing independence in $\Fil\mathrm{Mod}$]
+\label{prop:filmod}
+Let $\widehat{S}$ be any $2$-completely smooth $\Z_2$-algebra (in particular $\widehat{S}_{\mathrm{curved}}$) with any two $2$-completely \'etale framings $X$ and $U$. Let $q\Omega^\bullet_{\widehat{S}/\Z_2,\sq} = \Omega^\bullet_{\widehat{S}/\Z_2}\llbracket t\rrbracket$ be the fixed-framing $q$-de Rham complex with its $q$-Hodge filtration $\Fil^w_{q\mathrm{Hdg}} q\Omega^i = t^{\max(0,w-i)}\,\Omega^i_{\widehat{S}/\Z_2}\llbracket t\rrbracket$. Then there exists a \textbf{normalized} filtered equivalence
+\[
+  \widetilde{\alpha} \colon \bigl(q\Omega^\bullet_{\widehat{S}/\Z_2, X},\, \Fil^\star_{q\mathrm{Hdg}}\bigr) \;\xrightarrow{\;\sim\;}\; \bigl(q\Omega^\bullet_{\widehat{S}/\Z_2, U},\, \Fil^\star_{q\mathrm{Hdg}}\bigr)
+  \qquad\text{in } \Fil\mathrm{Mod}_{\Z_2\llbracket t\rrbracket},
+\]
+with $\gr^w(\widetilde{\alpha}) = \id$ for all $w \ge 0$; reducing modulo $4$ gives the same statement in $\Fil\mathrm{Mod}_{(\Z/4)\llbracket t\rrbracket}$.
+\end{proposition}
+
+\begin{proof}
+(1)~Since $\widehat{S}$ is $2$-torsion-free and $2$-adically complete, lifting an $\F_2$-basis of $\widehat{S}/2$ gives $\widehat{S} \cong \widehat{\bigoplus}_I \Z_2$ as a $2$-adically free $\Z_2$-module. As $\Omega^i_{\widehat{S}/\Z_2}$ is finite projective over $\widehat{S}$, each $q\Omega^i_X = \Omega^i_{\widehat{S}/\Z_2}\llbracket t\rrbracket$ is a direct summand of a $(2,t)$-adically free module $\widehat{\bigoplus}_J \Z_2\llbracket t\rrbracket$, and $\RHom_{\Z_2\llbracket t\rrbracket}\bigl(\widehat{\bigoplus}_J \Z_2\llbracket t\rrbracket, N\bigr) \simeq \prod_J N$ is concentrated in degree $0$ for every $(2,t)$-complete module $N$. Hence the bounded complex $q\Omega^\bullet_X$ is cofibrant in the $(2,t)$-complete derived category $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$.
+
+(2)~By Bhatt--Scholze~\cite[Theorem~16.18]{BS}, there is a canonical unfiltered equivalence $\alpha_{\mathrm{BS}} : q\Omega^\bullet_X \xrightarrow{\sim} q\Omega^\bullet_U$ in $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$ whose reduction modulo $t$ is homotopic to $\id_{\Omega^\bullet_{\widehat{S}/\Z_2}}$. By~(1), $\alpha_{\mathrm{BS}}$ is represented by a strict $\Z_2\llbracket t\rrbracket$-linear cochain map $\alpha : q\Omega^\bullet_X \to q\Omega^\bullet_U$, and $\alpha \bmod t = \id + \dd h_0 + h_0 \dd$ for a $\Z_2$-linear homotopy $h_0$.
+
+(3)~Extend $h_0$ $\Z_2\llbracket t\rrbracket$-linearly to $\tilde{h}_0$ and set $\widetilde{\alpha} := \alpha - \nabla_U \tilde{h}_0 - \tilde{h}_0 \nabla_X$. Then $\widetilde{\alpha}$ is a strict $\Z_2\llbracket t\rrbracket$-linear cochain map with $\widetilde{\alpha} \equiv \id \pmod t$ on the nose.
+
+(4)~For all $w, i \ge 0$, $\Z_2\llbracket t\rrbracket$-linearity gives $\widetilde{\alpha}^i\bigl(t^{\max(0,w-i)}\Omega^i\llbracket t\rrbracket\bigr) \subseteq t^{\max(0,w-i)}\Omega^i\llbracket t\rrbracket$, so $\widetilde{\alpha}$ preserves $\Fil^\star_{q\mathrm{Hdg}}$. On $\gr^w$, $\gr^w(\widetilde{\alpha}^i) = t^{w-i}(\widetilde{\alpha}^i \bmod t) = \id$, so $\widetilde{\alpha}$ is a filtered equivalence. Reducing modulo $4$ preserves all of these properties.
+\end{proof}
+
+\subsection{Pointwise-to-constant principle and $\E_\infty$ rigidity via \emph{DAG~XIII}}
+Let $T$ be the smooth flat $\Z/4$-algebra obtained by localizing $\widehat{S}_{\mathrm{curved}}/4$ at $u, y, F(x), F(y)$ for a putative lift $F$ of $f \in \Aut_{\F_2}(S_0)$.
+
+\begin{lemma}[Pointwise-to-constant principle]
+\label{lem:pointwise-const}
+Let $M_{ij} \in T$ be an entry of the log-Jacobian of $F$. If $M_{ij}(P) \in \Z/4$ for every $W_2(\F_{2^d})$-point $P \in \Spec(T)(W_2(\F_{2^d}))$ (for all $d \ge 1$), then $M_{ij}$ is a constant in $\Z/4$.
+\end{lemma}
+
+\begin{proof}
+By smoothness of $T$, every $\overline{\F}_2$-point lifts to a $W_2$-point. Modulo $2$, $\overline{M}_{ij}$ takes values in $\F_2$ at every $\overline{\F}_2$-point of the reduced domain $T/2$, so $\overline{M}_{ij}^2 = \overline{M}_{ij}$ and $\overline{M}_{ij} = c \in \{0,1\}$. Repeating the argument for $(M_{ij} - c)/2 \in T/2$ gives $M_{ij} \in \Z/4$.
+\end{proof}
+
+\begin{lemma}[Lemma~F: Finite-limit \emph{DAG~XIII} rigidity into cochains]
+\label{lem:F}
+Assume Lurie~\cite[Theorem~2.6.13]{DAGXIII}. Let $R$ be a discrete commutative ring with $2^n R = 0$, $X$ a smooth affine $R$-scheme, and $K$ a finite space. Writing $C^*(K; R) \simeq \lim_K R$ in $\CAlg_R$, we have a natural equivalence
+\[
+  \Map_{\CAlg_R}\bigl(\mathcal{O}(X), C^*(K; R)\bigr) \;\simeq\; \Map_{\mathcal{S}}\bigl(K, X(R)\bigr).
+\]
+In particular, after flat base change $W_2(\F_{2^d}) \hookrightarrow W_2(\overline{\F}_2)$ (which bypasses Galois-twisted components of $B(\Z/4)(R)$), any $\E_\infty$ $R$-algebra map $C^*(T^r; R) \to C^*(T^r; R)$ induces a matrix in $\GL_r(\Z/2^n\Z)$ on $H^1$.
+\end{lemma}
+
+\begin{lemma}[Lemma~G: Continuous cochains $\E_\infty$ identification]
+\label{lem:G}
+For any commutative ring $R$ with $2^n R = 0$, there is a canonical equivalence in $\CAlg_R$,
+\[
+  \Tot\bigl(C^\bullet_{\mathrm{cont}}(\Z_2^r; R)\bigr) \;\simeq\; C^*(T^r; R).
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+The exact inflation identity $\mathrm{inf}(c_k) - 2 c_{k+1} = -\dd^1(q_k)$ on group cochains kills $H^{\ge 2}$ after $n$ steps when $2^n R = 0$, matching the Mahler binomial basis with the exterior algebra $H^*(T^r; R)$ and commuting with $\Tot$ at every $W_2(\F_{2^d})$-point.
+\end{proof}
+
+\subsection{Coordinate-free Cartier obstruction (Prop.~H) and full $\Aut_{\F_2}(S_0)$ closure (Prop.~I)}
+
+\begin{proposition}[Prop.~H: Coordinate-free obstruction for $f_0$ and $f_0 \circ \tau$]
+\label{prop:H}
+Let $F : \widehat{S}_{\mathrm{curved}}/4 \to \widehat{S}_{\mathrm{curved}}/4$ lift $f_0$ or $f_0 \circ \tau$, so $F(x) = u'(1 + 2B)$ with $u' = u/(1-y)^2$. Then the log-Jacobian of $F$ cannot have constant entries in $\Z/4$.
+\end{proposition}
+
+\begin{proof}
+Modulo $4$,
+\[
+  \dd\log F(x) \;\equiv\; \dd\log u + 2\left(\frac{\dd y}{1-y} + \dd B\right).
+\]
+Suppose both coefficients in the log basis $(\dd\log u, \dd\log y)$ were constant in $\Z/4$. Then modulo $2$,
+\[
+  \omega \;:=\; \dd\log(1+y) + \dd\bar{B} \;\in\; \F_2\cdot \dd\log u \oplus \F_2\cdot \dd\log y.
+\]
+Applying the Cartier operator $C$ on closed $1$-forms (using $C(\dd\bar{B}) = 0$ and $C(\dd\log g) = \dd\log g$) yields $\dd\log(1+y) = c_1\,\dd\log u + c_2\,\dd\log y$ with $c_1, c_2 \in \F_2$. Comparing coefficients in the \'etale basis $(\dd u, \dd y)$ forces $c_1 = 0$ and $(1+y)^{-1} = c_2/y$, which is impossible.
+\end{proof}
+
+\begin{proposition}[Prop.~I: Classification-free reduction and full $\Aut_{\F_2}(S_0)$ closure]
+\label{prop:I}
+Let $F$ be a mod-$4$ lift of \emph{any} $f \in \Aut_{\F_2}(S_0)$ whose log-Jacobian in $(\dd\log u, \dd\log y)$ has constant entries in $\Z/4$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $f(x) = \lambda\,u^{m_{11}} y^{m_{12}}$ and $f(y) = \mu\,u^{m_{21}} y^{m_{22}}$ with exponents $m_{ij} \in \Z/4\Z$ forming a matrix in $\GL_2(\Z/4\Z)$ (the constant log-Jacobian matrix), where $\lambda, \mu$ are \textbf{fourth powers} in $\mathrm{Frac}(S_0)^\times$.
+\item Classifying all such solutions in $\Aut_{\F_2}(S_0) \cong (R_y \rtimes \Z)\rtimes(\Z/2\Z)$ via valuations in $\F_2(y)(z)$ yields \textbf{zero solutions} modulo $4$ (whereas the weaker mod-$2$ square condition selects precisely $f_0$ and $f_0\circ\tau$, for which $\lambda = (1+y)^{-2}$ is a square but not a fourth power).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Constancy of the mod-$2$ log-Jacobian gives $\dd\log\lambda = 0$, hence $\lambda = \nu^2$ by Cartier ($\ker\dd = \im\varphi$). Constancy modulo $4$ then gives $2(\dd\log\bar{\nu} + \dd\bar{B}) \equiv 0$; applying $C$ gives $\dd\log\bar{\nu} = 0$, so $\bar{\nu}$ is itself a square and $\lambda = \bar{\nu}^2$ is a fourth power (and identically for $\mu$).
+
+(2)~By the classification proved in Theorem~\ref{thm:curved-psi}(1), every $f \in \Aut_{\F_2}(S_0)$ is uniquely $f = h_{k,b}\circ\iota^\delta$ with $k \in \Z$, $b \in R_y = \F_2[y,(1+y)^{-1}]$, and $\delta \in \{0,1\}$. Set $K := \F_2(y)$, so $\mathrm{Frac}(S_0) = K(z)$ with $x = (z^2+z)/y$. Since $u = x + z$,
+\[
+  u \;=\; \frac{z^2 + z + yz}{y} \;=\; \frac{z\bigl(z + 1 + y\bigr)}{y},
+\]
+and, writing $a := (1+y)^k$,
+\begin{gather*}
+  h_{k,b}(x) \;=\; a^2 x + \frac{a^2 + a}{y}\,z + \frac{b^2 + b}{y} \;=\; \frac{(az + b)(az + b + 1)}{y} \;=\; \frac{a^2}{y}\bigl(z + a^{-1}b\bigr)\bigl(z + a^{-1}(b+1)\bigr),\\
+  f(y) \;=\; \frac{y}{(1+y)^\delta}, \qquad f(x) \;=\; \frac{(1+y)^\delta a^2}{y}\bigl(z + a^{-1}b\bigr)\bigl(z + a^{-1}(b+1)\bigr),
+\end{gather*}
+because $\iota(y) = y/(1+y)$ and $\iota(x) = (1+y)x$, while $h_{k,b}$ fixes $R_y$.
+
+Suppose now that $\mu := f(y)\,u^{-m_{21}} y^{-m_{22}}$ and $\lambda := f(x)\,u^{-m_{11}} y^{-m_{12}}$ are fourth powers in $K(z)^\times$ for some $(m_{ij}) \in \GL_2(\Z/4\Z)$; here the exponents are well defined modulo $4$ precisely because we ask for fourth powers.
+
+\emph{Step 1: the $f(y)$ condition.} At the prime $z = 0$ of $K[z]$, $v_{z=0}(f(y)) = v_{z=0}(y) = 0$ and $v_{z=0}(u) = 1$, so $v_{z=0}(\mu) = -m_{21} \equiv 0 \pmod 4$, i.e.\ $m_{21} \equiv 0 \pmod 4$. Hence $\mu = y^{1-m_{22}}(1+y)^{-\delta} \in (K(z)^\times)^4 \cap K^\times = (K^\times)^4$. Taking $y$-adic valuation, $v_y(\mu) = 1 - m_{22} \equiv 0 \pmod 4$, so $m_{22} \equiv 1 \pmod 4$. Taking $(1+y)$-adic valuation, $v_{1+y}(\mu) = -\delta \equiv 0 \pmod 4$; since $\delta \in \{0,1\}$ this forces $\delta = 0$. Thus $f = h_{k,b}$, and necessarily $m_{22} \equiv 1$, $m_{21} \equiv 0 \pmod 4$.
+
+\emph{Step 2: the $f(x)$ condition.} Since $\det(m_{ij}) \equiv m_{11}m_{22} - m_{12}m_{21} \equiv m_{11} \pmod 4$ is a unit, $m_{11}$ is odd, so $m_{11} \not\equiv 0 \pmod 4$. In the UFD $K[z]$, $f(x) = \frac{a^2}{y}(z + a^{-1}b)(z + a^{-1}(b+1))$ has two distinct simple roots $a^{-1}b$ and $a^{-1}(b+1)$ (they differ by $a^{-1} \neq 0$), while $u = z(z+1+y)/y$ has two distinct simple roots $0$ and $1+y$. For $\lambda$ to be a fourth power, every simple root of $f(x)$ must be cancelled by a root of $u$ (no other factor has roots), so $\{a^{-1}b,\, a^{-1}(b+1)\} = \{0,\, 1+y\}$ and the remaining exponent of each of $z$ and $z+1+y$ is $1 - m_{11} \equiv 0 \pmod 4$.
+
+Since one of $a^{-1}b$, $a^{-1}(b+1)$ is $0$, we have $b \in \{0,1\}$. If $b = 0$, the other root is $a^{-1} = 1+y$; if $b = 1$, the other root is $a^{-1}\cdot 1 = 1+y$. In both cases $a = (1+y)^{-1}$, i.e.\ $k = -1$. Hence $f \in \{h_{-1,0},\, h_{-1,1}\} = \{f_0,\, f_0\circ\tau\}$, the two automorphisms underlying Theorem~\ref{thm:curved-psi}(1).
+
+\emph{Step 3: the $(1+y)$-adic test.} For $f \in \{f_0, f_0\circ\tau\}$ we have $f(x) = (1+y)^{-2}u$ (for $k = -1$, $b \in \{0,1\}$: the roots are $\{0, 1+y\}$, so $f(x) = \frac{a^2}{y}z(z+1+y) = a^2 u = (1+y)^{-2}u$). Thus $\lambda = (1+y)^{-2}\,u^{1-m_{11}} y^{-m_{12}}$. Since $1 - m_{11} \equiv 0 \pmod 4$, $u^{1-m_{11}}$ is a fourth power, and $v_{1+y}(u) = v_{1+y}(y) = 0$, we get $v_{1+y}(\lambda) = -2 \not\equiv 0 \pmod 4$, so $\lambda$ is not a fourth power in $K(z)^\times$: contradiction.
+
+This exhausts all branches $(k, b, \delta)$ of $\Aut_{\F_2}(S_0)$. For comparison, the weaker condition that $\lambda, \mu$ be \emph{squares} follows the same Steps 1--2 (with $e = 2$), so it also leaves only $f_0$ and $f_0\circ\tau$, where $\lambda = (1+y)^{-2}$ is a square; thus exactly two automorphisms satisfy the square condition, and none satisfies the fourth-power condition.
+\end{proof}
+
+\begin{theorem}[Unnormalized $\FilAlg_{\E_\infty}$ Statement~B on $\widehat{S}_{\mathrm{curved}}$]
+\label{thm:einfty-all}
+Assume $\mathrm{R1\text{-}alg}$ and Lurie~\cite[Theorem~2.6.13]{DAGXIII}. Over $(\Z/4)\llbracket t\rrbracket$ (and hence over $\Z_2\llbracket t\rrbracket$), there is \textbf{no} unnormalized equivalence
+\[
+  F^\star_{\mathrm{alg}}(\widehat{S}_{\mathrm{curved}}, X) \;\simeq\; F^\star_{\mathrm{alg}}(\widehat{S}_{\mathrm{curved}}, U)
+\]
+in $\FilAlg_{\E_\infty}((\Z/4)\llbracket t\rrbracket)$ lifting \emph{any} automorphism $f \in \Aut_{\F_2}(S_0)$.
+\end{theorem}
+
+\begin{proof}
+Combining $\mathrm{R1\text{-}alg}$ with Lemmas~\ref{lem:F}, \ref{lem:G}, and~\ref{lem:pointwise-const} forces the log-Jacobian of any putative $\FilAlg_{\E_\infty}$ equivalence to be constant in $\Z/4$, which is impossible for every $f \in \Aut_{\F_2}(S_0)$ by Proposition~\ref{prop:I}.
+\end{proof}
+
+\subsection{Sharp $\E_1$-formality vs.\ augmented $\E_2$ bar-bialgebra rigidity (without \emph{DAG~XIII})}
+Lurie's~\cite[Theorem~2.6.13]{DAGXIII} applies only to $\E_\infty$-algebras, not to $\E_2$-algebras. We resolve the $\E_1$ and augmented $\E_2$ levels directly, with the cochain-level rigidity theorem completely unconditional.
+
+\begin{theorem}[Sharp $\E_1$-formality of $C^*(T^r; R)$]
+\label{thm:e1-formal}
+For every commutative ring $R$ and every $r \ge 1$, the cochain algebra $C^*(T^r; R)$ is strictly $\E_1$-formal:
+\[
+  C^*(T^r; R) \;\simeq_{\E_1}\; \Lambda_R(x_1,\dots,x_r)
+\]
+as associative dg-$R$-algebras. Consequently, every matrix $M \in \GL_r(R)$---including the mod-$4$ shear
+\begin{equation}
+\label{eq:MP-def}
+  M_P \;=\; \begin{pmatrix} 1 & 2\omega^2 \\ 0 & 1 \end{pmatrix} \;\in\; \GL_2\bigl(W_2(\F_4)\bigr) \qquad (\omega^2 + \omega + 1 = 0)
+\end{equation}
+and $\bigl(\begin{smallmatrix} 1 & 2v \\ 2v^2 & 1 \end{smallmatrix}\bigr) \in \GL_2(W_2(\F_8))$---is realized by a strict $\E_1$-automorphism. Pointwise rigidity \textbf{fails at $\E_1$}.
+\end{theorem}
+
+\begin{proof}
+The minimal simplicial model $S^1 = \Delta^1/\partial\Delta^1$ has normalized cochains $N^*(S^1; R) = \Lambda_R(x)$ with zero differential, and the Eilenberg--Zilber / Alexander--Whitney maps give a strict $\E_1$ quasi-isomorphism $C^*(T^r; R) \simeq_{\E_1} \Lambda_R(x_1,\dots,x_r)$ whose strict dg-automorphisms realize all of $\GL_r(R)$.
+\end{proof}
+
+At $\E_2$, by contrast, Dunn additivity ($\E_2 = \E_1 \otimes \E_1$,~\cite[Theorem~5.1.2.2]{HA}) equips the bar construction $\Barc(A)$ of an augmented $\E_2$-algebra $(A,\epsilon)$ with an $\E_1$-algebra structure whose product is governed by the $\cup_1$ operation.
+
+\begin{theorem}[Unconditional cochain-level bar-bialgebra $\E_2$-rigidity without \emph{DAG~XIII}]
+\label{thm:e2-rigidity}
+Let $R$ be a commutative local ring with $2^m R = 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Using the Gerstenhaber--Voronov--Baues bar product for the Steenrod relation $x \cup_1 x = x$ on $N^*(S^1; R)$, the cohomology of $\Barc(C^*(T^r; R))$ is concentrated in degree $0$ and is canonically isomorphic as a discrete $R$-bialgebra to the Mahler ring of continuous functions:
+\[
+  H^0\bigl(\Barc(C^*(T^r; R))\bigr) \;\cong\; \Int(\Z)^{\otimes r} \otimes_\Z R \;\cong\; C^0_{\mathrm{cont}}(\Z_2^r, R), \qquad H^{\neq 0} = 0.
+\]
+In particular, in the basis $\gamma_k = [x|\cdots|x]$ for $r=1$, the $\cup_1$-bar product satisfies $\gamma_1^2 = 2\gamma_2 + \gamma_1$, and $e_0 := 1 + 3\gamma_1 + 2\gamma_2 \in C^0_{\mathrm{cont}}(\Z_2, \Z/4)$ is an idempotent ($e_0^2 = e_0$).
+\item For every augmented $\E_2$-automorphism $\Phi \in \Aut_{\Alg_{\E_2}^{\mathrm{aug}}(R)}(C^*(T^r; R), \epsilon)$, the induced $R$-bialgebra automorphism on $C^0_{\mathrm{cont}}(\Z_2^r, R)$ preserves idempotents (hence preserves $\Z/2^m\Z$-valued functions, since a local ring $R$ has only trivial idempotents $\{0,1\}$) and forces
+\[
+  H^1(\Phi) \;\in\; \GL_r(\Z/2^m\Z).
+\]
+Explicitly, $M_P$ of~\eqref{eq:MP-def} sends $T_1 \mapsto T_1' = T_1 + 2\omega^2 T_2$, whose value $T_1'(0,1) = 2\omega^2 \notin \Z/4$ violates the idempotent-value constraint.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Since $N^*(S^1; R) = \Lambda_R(x)$ has zero differential and $|x| = 1$, every bar monomial $[x|\cdots|x]$ has total degree $0$, so the bar differential vanishes and $H^{\neq 0} = 0$. The Gerstenhaber--Voronov--Baues product on $\Barc(N^*(S^1;R))$ induced by $x \cup_1 x = x$ coincides on $\gamma_k = [x|\cdots|x]$ with the multiplication of binomial polynomials $\binom{n}{k} \in \Int(\Z)$ (in particular $\binom{n}{1}^2 = 2\binom{n}{2} + \binom{n}{1}$, giving $\gamma_1^2 = 2\gamma_2 + \gamma_1$). For $2^m R = 0$, Mahler's theorem identifies $\Int(\Z)\otimes_\Z R \cong C^0_{\mathrm{cont}}(\Z_2, R)$ as $R$-bialgebras, and taking $r$-fold tensor products yields $C^0_{\mathrm{cont}}(\Z_2^r, R)$.
+
+(2)~Because $R$ is local, its only idempotents are $\{0,1\}$. Any $R$-algebra automorphism $\alpha$ of $C^0_{\mathrm{cont}}(\Z_2^r, R)$ maps every locally constant $\{0,1\}$-valued indicator function to another $\{0,1\}$-valued indicator function, hence maps the $\Z/2^m\Z$-linear span $C^0_{\mathrm{cont}}(\Z_2^r, \Z/2^m\Z)$ into itself. As $\alpha$ is also a coalgebra automorphism, it preserves the primitive linear functionals $T_i(n_1,\dots,n_r) = n_i \in C^0_{\mathrm{cont}}(\Z_2^r, \Z/2^m\Z)$ up to $\GL_r(\Z/2^m\Z)$, forcing $H^1(\Phi) \in \GL_r(\Z/2^m\Z)$.
+\end{proof}
+
+\begin{theorem}[Augmented $\FilAlg_{\E_2}$ Statement~B on $\widehat{S}_{\mathrm{curved}}$]
+\label{thm:e2-aug}
+Assume $\mathrm{R1\text{-}alg}$ (no \emph{DAG~XIII} is needed).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Over $(\Z/4)\llbracket t\rrbracket$, $\Equiv_{\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/4)\llbracket t\rrbracket)}(F_X, F_U) = \varnothing$.
+\item Since $\Barc^{(2)}(C^*(T^r; k)) \simeq k$ for any field $k$ of characteristic $2$, the $\E_2$ cotangent complex satisfies $L^{\E_2}_{C^*(T^r;k)/k}\otimes k \simeq 0$, so every mod-$2$ augmentation lifts uniquely modulo $4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Evaluating a putative augmented $\FilAlg_{\E_2}((\Z/4)\llbracket t\rrbracket)$-equivalence at every $W_2(\F_{2^d})$-point of $T$ and applying Theorem~\ref{thm:e2-rigidity}(2) forces every entry of the log-Jacobian to lie in $\Z/4$ pointwise, hence to be constant in $\Z/4$ by Lemma~\ref{lem:pointwise-const}, contradicting Proposition~\ref{prop:I}. (2)~Iterating the bar construction twice gives $\Barc^{(2)}(C^*(T^r; k)) \simeq \Barc(C^0_{\mathrm{cont}}(\Z_2^r, k)) \simeq k$, whose augmentation ideal vanishes; hence $L^{\E_2}_{C^*(T^r;k)/k}\otimes_{C^*(T^r;k)} k \simeq 0$, and deformation theory yields unique lifting of augmentations across the square-zero extension $W_2(k) \twoheadrightarrow k$.
+\end{proof}
+
+\begin{corollary}[No mod-$4$ augmented $\FilAlg_{\E_2}$ lift of any mod-$2$ equivalence]
+\label{cor:e2-lift}
+Under $\mathrm{R1\text{-}alg}$, \textbf{zero} equivalences in $\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/4)\llbracket t\rrbracket)$ lift Theorem~\ref{thm:curved-psi}'s mod-$2$ equivalence $\Tot(\Psi)$ or any other mod-$2$ equivalence $G^\star_X \xrightarrow{\sim} G^\star_U$ in $\GrDAlg_{\F_2[\bar{t}]}$.
+\end{corollary}
+
+\begin{proof}
+An augmented $\FilAlg_{\E_2}((\Z/4)\llbracket t\rrbracket)$-equivalence from $F_X$ to $F_U$ that lifts a mod-$2$ equivalence is, in particular, an element of $\Equiv_{\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/4)\llbracket t\rrbracket)}(F_X, F_U)$. By Theorem~\ref{thm:e2-aug}(1) this set is empty, which proves the claim. Theorem~\ref{thm:e2-aug}(2) is not used here: $L^{\E_2}\otimes k \simeq 0$ gives uniqueness of the lift modulo $4$ of a \emph{given} mod-$2$ augmentation, not emptiness of an equivalence space. The corresponding statement for un-augmented $\FilAlg_{\E_2}$ equivalences is not addressed and remains Open Problem~\ref{prob:unaug-e2}.
+\end{proof}
+
+\subsection{Honest open boundary: un-augmented $\E_2$ Statement~B}
+\label{sec:open-e2}
+One might hope to remove the augmentation hypothesis in Theorem~\ref{thm:e2-aug}(1) by replacing $\Barc(A)$ with un-augmented Hochschild homology $\HH_*(C^*(T^r; R))$, which carries an $\E_1$-algebra structure for any $\E_2$-algebra~\cite[\S5.2.2, \S7.3]{HA}. Auditing this route directly shows that the naive shuffle-product identification fails:
+\begin{itemize}[leftmargin=1.8em]
+\item On the cyclic bar complex of $\Lambda_R(x_1,\dots,x_r)$, the classical Hochschild shuffle product gives $[x]\cdot[x] = 2[x|x]$ and $\gamma_m\gamma_n = \binom{m+n}{m}\gamma_{m+n}$ (the divided-power product), \emph{not} the $\cup_1$ bar product $\gamma_1^2 = 2\gamma_2 + \gamma_1$.
+\item Consequently, the element $e_0 = 1 + 3\gamma_1 + 2\gamma_2$ satisfies $e_0^2 = 1 + 2\gamma_1 + 2\gamma_2 \neq e_0$ for the shuffle product, and the idempotent-value obstruction does not apply to the shuffle algebra (indeed $M_P$ preserves the divided-power structure).
+\item While the $\E_1$ augmentation space of $C^*(T^r; R)$ is a singleton by degree vanishing, an independent proof (with the desuspended sign) that the $\E_2$-induced product on $H^0(\HH_*(C^*(T^r; R)))$ equals the $\cup_1$ product is not currently established.
+\end{itemize}
+
+\begin{problem}[Un-augmented $\E_2$ Statement~B]
+\label{prob:unaug-e2}
+Determine whether the $\E_2$-induced multiplication on $H^0(\HH_*(C^*(T^r; W_2(\F_{2^d}))))$ coincides with the $\cup_1$ Mahler product $C^0_{\mathrm{cont}}(\Z_2^r, W_2(\F_{2^d}))$. An affirmative answer would \emph{suffice} (via the idempotent-value obstruction of Theorem~\ref{thm:e2-rigidity}(2), Lemma~\ref{lem:pointwise-const}, and Proposition~\ref{prop:I}) to prove $\Equiv_{\FilAlg_{\E_2}((\Z/4)\llbracket t\rrbracket)}(F_X, F_U) = \varnothing$ under $\mathrm{R1\text{-}alg}$ without an augmentation or mod-$2$ lifting hypothesis.
+\end{problem}
+
+% ============================================================================
+\section{Higher Dyer--Lashof Operations $Q_i$ ($i \ge 2$) and the $\mathrm{R1\text{-}top}$ Audit}
+\label{sec:higher-qi}
+% ============================================================================
+
+\subsection{Operadic bounds, instability, and exterior-power classification}
+By Lawson~\cite[Theorem~5.2, Remark~5.3]{Lawson}, the homology/cohomology of an $\E_n$-algebra over $H\F_2$ carries lower-indexed Dyer--Lashof operations $Q_0, Q_1, \dots, Q_{n-1}$ (with $Q_0(x) = x^2$ and upper indexing $Q^s x = Q_{s-|x|} x$). Crucially, additivity and the ordinary Cartan formula hold for $r < n - 1$, whereas the top operation $Q_{n-1}$ satisfies top additivity and a separate top Cartan formula carrying a Browder-bracket error term; for $\E_\infty$-algebras~\cite[Theorem~5.8]{Lawson}, the unrestricted Cartan formula, Adem relations, and instability hold.
+
+On a cosimplicial commutative $\F_2$-algebra $A \in \CAlg^\Delta_{\F_2}$, Petrov~\cite[Corollary~3.8, Lemma~3.9, Proposition~3.15(2)]{Petrov} treats the $d = 1$ symmetric-power decomposition
+\[
+  S^p(E[-1]) \;\simeq\; \tau^{\ge 1}\bigl((E[-1])^{\otimes p}\bigr)_{hS_p}
+\]
+(giving $H^1(S^2(E[-1])) \simeq F^*E$ and $H^2 \simeq S^2 E$ at $p = 2$) and proves that $P^0$ is termwise absolute Frobenius $\varphi$; Petrov's Remark~3.14 notes that such operations can be computed completely, referring to Priddy~\cite{Priddy}, and does not itself state the symmetric-power decomposition. For general degree $d \ge 1$, instability of Steenrod/Dyer--Lashof operations on cosimplicial $\F_2$-algebras (Priddy~\cite{Priddy}; Lawson~\cite[Theorem~5.8]{Lawson}) implies $Q_r|_{H^d(A)} = 0$ for all $r > d$, since $Q_r(x) = Q^{r-d}(x)$ lies in cohomological degree $2d - r < d$ when $r > d$, and the cosimplicial symmetric power $H^*(\mathrm{Sym}^2 K(\F_2, d))$ is concentrated in degrees $d \le * \le 2d$ (one-dimensional in each degree $d,\dots,2d$). In particular, on every $1$-dimensional smooth chart ($\A^1$, $S_{\mathrm{loc}}$, $S_E$), every $Q_i$ with $i \ge 2$ vanishes identically on $H^*(G^\star_X)$.
+
+\begin{theorem}[All-dimensions classification of $Q_i$ on $G^\star_X$ and explicit $Q_2$ on $S_{\mathrm{curved}}$]
+\label{thm:higher-qi}
+Assume $\mathrm{R1\text{-}alg}$ and $\mathrm{R1\text{-}op}$, and let $S$ be smooth of dimension $d \ge 1$ over $\Z_2$ with admissible framing $X$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item On $H^1(G^1_X) = \Omega^1_{S_0}$, the squaring operation vanishes identically: $Q_0|_{H^1} = 0$, witnessed directly by the $q$-PD coboundary $\delta^1(g_{2,X}) = -a_X \cup a_X$ of~\eqref{eq:g2-coboundary}.
+\item For every $1 \le k \le d$ and every $r \ge 0$,
+\begin{equation}
+\label{eq:qr-exterior}
+  Q_r\big|_{H^k(G^k_X)} \;=\; \Lambda^k(Q_1)\,\delta_{r,k} \;:\; \Omega^k_{S_0} \longrightarrow \bar{t}^k\,\Omega^k_{S_0}.
+\end{equation}
+In particular, if $A_Y M^{(2)} = M f_0(A_X)$, then automatically
+\[
+  \Lambda^k(A_Y)\,\Lambda^k(M)^{(2)} \;=\; \Lambda^k(M)\,f_0\bigl(\Lambda^k(A_X)\bigr) \qquad \text{for all } k \ge 2.
+\]
+Therefore, \textbf{no higher Dyer--Lashof operation $Q_i$ ($i \ge 2$) produces any new framing obstruction beyond $Q_1$}.
+\item On $2$-dimensional $S_{\mathrm{curved}}$, $Q_2$ is genuinely nonzero (first visible at $\E_3$) and distinguishes the framings $X$ and $U$ at the normalized level by
+\begin{equation}
+\label{eq:q2-curved}
+  Q_2^U(\dd x \wedge \dd y) - Q_2^X(\dd x \wedge \dd y) \;=\; \bar{t}^2\,\frac{y z^2}{1+y}\,\dd x \wedge \dd y \;\neq\; 0,
+\end{equation}
+whose coefficient is the exact $2$-form $\dd\bigl(\frac{xyz}{1+y}\,\dd y\bigr)$ in de Rham cohomology and evaluates to $1 \neq 0$ at the $\F_4$-point $(x,y,z) = (\omega, \omega+1, \omega)$ of $S_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~In $\gr^2_{\qHdg}(q\widehat{D}^\bullet_X)/2$, the $q$-PD coboundary identity $\delta^1(g_{2,i}) = -a_i b_i$ of~\eqref{eq:g2-coboundary} exhibits $a_i \cup a_i$ as a coboundary, so the cup-square $Q_0(\omega) = \omega^2$ vanishes identically on $H^1(G^1_X) = \Omega^1_{S_0}$.
+
+(2)~Because $G^\star_X$ is a graded $\E_\infty$-algebra over $\F_2[\bar{t}]$, Lawson's $\E_\infty$ Cartan formula~\cite[Theorem~5.8]{Lawson} applies unconditionally without Browder-bracket terms:
+\[
+  Q_r(\omega_1 \wedge \cdots \wedge \omega_k) \;=\; \sum_{r_1 + \cdots + r_k = r} Q_{r_1}(\omega_1) \wedge \cdots \wedge Q_{r_k}(\omega_k) \qquad (\omega_j \in H^1(G^1_X)).
+\]
+By~(1), $Q_0(\omega_j) = 0$, and by instability on $H^1$, $Q_{r_j}(\omega_j) = 0$ for all $r_j \ge 2$. Hence the only possibly nonzero summand occurs when $r_1 = \cdots = r_k = 1$, i.e.\ $r = k$, where $Q_k(\omega_1 \wedge \cdots \wedge \omega_k) = Q_1(\omega_1) \wedge \cdots \wedge Q_1(\omega_k) = \Lambda^k(Q_1)(\omega_1 \wedge \cdots \wedge \omega_k)$. Since $\Lambda^k$ is a multiplicative functor on matrices commuting with entrywise squaring $(\Lambda^k(M))^{(2)} = \Lambda^k(M^{(2)})$ in characteristic $2$, $A_Y M^{(2)} = M f_0(A_X)$ implies $\Lambda^k(A_Y)\Lambda^k(M)^{(2)} = \Lambda^k(M)f_0(\Lambda^k(A_X))$ identically.
+
+(3)~On $S_{\mathrm{curved}}$, using the explicit matrices $A_X, A_U$ from the proof of Theorem~\ref{thm:curved-psi}(1) and~\eqref{eq:qr-exterior} for $k = 2$,
+\begin{align*}
+  Q_2^X(\dd x \wedge \dd y) &\;=\; \bar{t}^2 \det(A_X)\,\dd x \wedge \dd y \;=\; \bar{t}^2 x y\,\dd x \wedge \dd y, \\
+  Q_2^U(\dd x \wedge \dd y) &\;=\; \bar{t}^2 \det(A_U)\,\dd x \wedge \dd y \;=\; \bar{t}^2 \frac{(x+z)y}{1+y}\,\dd x \wedge \dd y.
+\end{align*}
+Subtracting in characteristic $2$ and substituting $z + xy = z^2$ (from $z^2 + z + xy = 0$) gives
+\[
+  \det(A_U) - \det(A_X) \;=\; \frac{(x+z)y + xy(1+y)}{1+y} \;=\; \frac{y(z + xy)}{1+y} \;=\; \frac{y z^2}{1+y},
+\]
+proving~\eqref{eq:q2-curved}. Moreover, differentiating $\frac{xyz}{1+y}\,\dd y$ in characteristic $2$ with $\dd z = y\,\dd x + x\,\dd y$ gives
+\[
+  \dd\!\left(\frac{xyz}{1+y}\,\dd y\right) \;=\; \frac{y(z + xy)}{1+y}\,\dd x \wedge \dd y \;=\; \frac{y z^2}{1+y}\,\dd x \wedge \dd y.
+\]
+Finally, at the $\F_4$-point $(x,y,z) = (\omega, \omega+1, \omega)$ (where $\omega^2 + \omega + 1 = 0$, $z^2 + z = 1 = \omega(\omega+1) = xy$, and $1+y = \omega \neq 0$), we have $\frac{yz^2}{1+y} = \frac{(\omega+1)\omega^2}{\omega} = (\omega+1)\omega = 1 \neq 0$.
+\end{proof}
+
+\begin{proposition}[Mod-$4$ invisibility of all mod-$2$ operations $Q_i$]
+\label{prop:mod4-invis}
+On $C^*(T^r; \F_{2^d})$, $Q_r|_{H^k} = \varphi\,\delta_{r,k}$ is completely determined by $Q_1$. The mod-$4$ obstruction matrix $M_P = \bigl(\begin{smallmatrix} 1 & 2\omega^2 \\ 0 & 1 \end{smallmatrix}\bigr) \in \GL_2(W_2(\F_4))$ of~\eqref{eq:MP-def} reduces modulo $2$ to $I_2$ and therefore commutes with $Q_0, Q_1, Q_2$ (and every $Q_i$, $i \ge 0$) on $C^*(T^2; \F_4)$.
+\end{proposition}
+
+Proposition~\ref{prop:mod4-invis} explains conceptually why Section~\ref{sec:rigidity}'s mod-$4$ bar-bialgebra rigidity (Theorem~\ref{thm:e2-rigidity}) is strictly required: no mod-$2$ Dyer--Lashof operation can see $M_P$.
+
+\subsection{Primary-source audit of $\mathrm{R1\text{-}top}$ and dependency ledger}
+We audited the exact printed text of Wagner~\cite{Wku} (\texttt{arXiv:2510.06057v1}), Meyer--Wagner~\cite{MW} (\texttt{arXiv:2410.23115v3}), and Nikolaus--Scholze~\cite{NS18} for the topological bridge $\mathrm{R1\text{-}top}$:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Wagner Theorem~4.16~\cite{Wku}:} Headed \emph{(Nikolaus, unpublished)}, it states an $S^1$-equivariant $\E_1$-equivalence $\THH(\Z_p[\zeta_p]/\Sph_p\llbracket q-1\rrbracket)^\wedge_p \xrightarrow{\sim} \tau_{\ge 0}(\ku^{tC_p})$ for all primes $p$. Its proof is printed in full in~\cite[p.~43]{Wku} (thanking Sanath Devalapurkar for explaining the argument; Meyer--Wagner~\cite[Theorem~3.18]{MW} likewise credits the result to Nikolaus via Raksit and the proof argument to Devalapurkar). By~\cite[Remark~4.2]{Wku}, the $S^1$-equivariant $\E_\infty$ version at $p = 2$ remains open.
+\item \textbf{Nikolaus--Scholze~\cite[Corollary~IV.4.13]{NS18}:} Wagner's proof of Theorem~4.16 attributes the equivalence $\THH(\F_p) \simeq \tau_{\ge 0}(\Z_p^{tC_p})$ directly to Nikolaus--Scholze~\cite[Corollary~IV.4.13]{NS18}.
+\item \textbf{Wagner Theorem~4.14 and Remark~4.15~\cite{Wku}:} Theorem~4.14 extends Theorem~4.8 to $p = 2$ under Assumption~$3.2(\E_1)$ (closed for framed smooth algebras by Theorem~\ref{thm:wagner-e1}); its proof is labelled \emph{Proof sketch}. By Remark~4.15, the $\E_\infty$-upgrade comes a posteriori via Theorem~4.17.
+\item \textbf{Wagner Lemma~6.13 and Theorem~4.27~\cite{Wku}:} The printed proof of Lemma~6.13 begins by invoking Theorem~4.27 to identify $\pi_{2\star}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})$ with the completion of $\fil^\star_{\qHdg} q\dR_{S/P^\bullet}$ (while Wagner's introduction notes that \S6.2 relies on Theorem~4.17).
+\end{itemize}
+
+In a structured $28$-node dependency ledger covering the algebraic and topological results of Sections~\ref{sec:atlas}--\ref{sec:higher-qi} (and \textbf{not} including the un-augmented $\E_2$ / Hochschild audit of Open Problem~\ref{prob:unaug-e2}), \textbf{$0$ out of $19$} algebraic, cosimplicial, $\GrDAlg$, $\FilDAlg$, $\FilAlg_{\E_2}$, and $\FilAlg_{\E_\infty}$ theorems depend on Wagner's Theorems~4.14, 4.16, or~4.27. The topological hinge $\mathrm{R1\text{-}top}$ enters \emph{solely} when identifying $F^\star_{\mathrm{alg}}(S,\sq)$ with the even filtration on $\TC^-(\ku_{S,\sq}/\ku)$: the $2$-complete identification uses $\{4.14, 4.16\}$ only, while global integral adelic gluing uses $\{4.14, 4.16, 4.27\}$.
+
+% ============================================================================
+\section{Open Problems and Future Directions}
+\label{sec:open}
+% ============================================================================
+
+We summarize the four genuine open frontiers isolated by this work:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \textbf{Un-augmented $\E_2$ Statement~B (Open Problem~\ref{prob:unaug-e2}):} Determine whether the $\E_2$-induced product on $H^0(\HH_*(C^*(T^r; W_2(\F_{2^d}))))$ equals the $\cup_1$ Mahler product rather than the classical shuffle product, which would suffice to close Statement~B in $\FilAlg_{\E_2}((\Z/4)\llbracket t\rrbracket)$ under $\mathrm{R1\text{-}alg}$ without any augmentation or mod-$2$ lifting assumption.
+\item \textbf{$S^1$-equivariant $\E_\infty$-equivalence at $p = 2$:} Construct an $S^1$-equivariant $\E_\infty$-equivalence $\THH(\Z_2[\zeta_2]/\Sph_2\llbracket q-1\rrbracket)^\wedge_2 \simeq \tau_{\ge 0}(\ku^{tC_2})$ (Wagner~\cite[Remark~4.2]{Wku}).
+\item \textbf{Peer-reviewed completion of $\mathrm{R1\text{-}top}$:} Complete the condensed $\TC^-_\blacksquare$ proof sketch in Wagner's Theorem~4.14 and the adelic gluing in Theorem~4.27 / Lemma~6.13~\cite{Wku}.
+\item \textbf{General curved classification at $p = 2$:} Extend the four-chart atlas and Proposition~\ref{prop:I}'s fourth-power criterion to higher-dimensional smooth curved $\Z_2$-schemes and characterize precisely which framing pairs admit unnormalized mod-$2$ equivalences that fail to lift modulo $4$.
+\end{enumerate}
+
+% ============================================================================
+\section{Computational Verification Summary}
+\label{sec:manifest}
+% ============================================================================
+
+Every proof in Sections~\ref{sec:atlas}--\ref{sec:higher-qi} is self-contained in the text above. As an optional reproducibility companion, the algebraic identities, finite-field matrix classifications, Witt-vector arithmetic, bar-bialgebra products, Mahler idempotents, cosimplicial cochain witnesses, and structured dependency-ledger checks have also been cross-checked by a standalone pure-Python-3 verification suite (using only the Python standard library, writing zero files, and run in isolated mode \texttt{python3 -I} from an empty temporary directory), achieving \textbf{28/28 PASS} (exit status $0$) in normal mode and \textbf{22/22 FAIL} (exit status $1$) under deliberate sign, coefficient, or framing perturbations (\texttt{--perturb}). Table~\ref{tab:manifest} summarizes the computational scope of each module.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of optional standalone pure-Python-3 computational checks cross-verifying Sections~\ref{sec:atlas}--\ref{sec:higher-qi}.}
+\label{tab:manifest}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l@{\;\;}p{5.2cm}@{\;\;}p{8.8cm}@{}}
+\toprule
+Sec. & Verification module & Certified algebraic / finite scope \\
+\midrule
+\S\ref{sec:atlas} & Pointwise reduction \& diagonal \v{C}ech $Q_1$ & Counterexample $\omega = x^2y\,\dd y$; integral diagonal identity $\partial_{q,j}^{(1)}(a^2)|_\Delta = tX_j(\partial_{q,j}u)^2$ \\
+\S\ref{sec:atlas} & Four-chart atlas \& $S_{\mathrm{curved}}$ solver & Genuine $q$-PD identities; $S_{\mathrm{loc}}$ \& $S_E$ emptiness; exact card.-$4$ classification \& all-weights mod-$2$ $\Psi$ \\
+\S\ref{sec:cartier} & Cartier coherence \& mod-$t^2$ pole & Triple-overlap $q$-PD identities (Thm.~\ref{thm:triple-qpd}); finite-weight integral-filtration cocycle certificates; mod-$t^2$ $2$-adic pole~\eqref{eq:pole-id} \\
+\S\ref{sec:wagner-e1} & Wagner $3.2(\E_1)$ \& $W_2$ defect & Free monomial basis, exact $W_2$ defect $V(x^3) = 2[x^{3/2}]$, Legendre $p$-adic valuations \\
+\S\ref{sec:rigidity} & Mod-$4$ operadic rigidity & $W_2(\F_{2^d})$ checks; Prop.~H/I; $\E_1$-formality; GV/Baues bar product ($|\Prim(B_2)|=256$); cyclic bar $D^2=0$ \& shuffle vs.\ $\cup_1$ \\
+\S\ref{sec:higher-qi} & Higher $Q_i$ \& dependency ledger & $Q_2$ on $S_{\mathrm{curved}}$; $\Lambda^2/\Lambda^3$ on $15$ $\GL_3(\F_4)$ matrices; $60$ $[Q_i,M_P]$ commutators; $250$ Adem checks; $28$-node ledger \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Scoping of computational checks]
+Each module in Table~\ref{tab:manifest} certifies exact polynomial, Witt-vector, finite-field, and finite-weight identities or structured ledger consistency. All categorical realizations ($\mathrm{R1\text{-}alg}$, $\mathrm{R1\text{-}op}$, Lurie's \emph{Higher Algebra} and \emph{DAG~XIII}), unbounded weight/degree statements (such as all $d \ge 0$ in Theorem~\ref{thm:span-noninv} and all $d \ge 1$ in Theorem~\ref{thm:higher-qi}), and primary-source readings rest on the proofs in the text rather than on finite scripts.
+\end{remark}
+
+% ============================================================================
+\begin{thebibliography}{NS18}
+
+\bibitem{BS}
+B.~Bhatt and P.~Scholze,
+\emph{Prisms and prismatic cohomology},
+Ann.\ of Math.\ \textbf{196} (2022), 1135--1275;
+\href{https://arxiv.org/abs/1905.08229}{arXiv:1905.08229v4}.
+Lemma~16.10, Theorem~16.18, Construction~16.19, and Theorem~16.22.
+
+\bibitem{DR25}
+S.~Devalapurkar and A.~Raksit,
+\emph{$\mathrm{THH}(\Z)$ and the image of $J$},
+\href{https://arxiv.org/abs/2505.02218}{arXiv:2505.02218}.
+Theorem~0.5.1 and Remark~0.5.3.
+
+\bibitem{Kal26}
+B.~B.~Kallman,
+\emph{Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral $q$-de Rham Cohomology at $p = 2$},
+Zenodo, \href{https://doi.org/10.5281/zenodo.25451504}{doi:10.5281/zenodo.25451504}, 2026;
+companion repository \texttt{benkallman/framing-dependence-q-derham-p2} (v1.0.0).
+
+\bibitem{Lawson}
+T.~Lawson,
+\emph{$E_n$ ring spectra and Dyer--Lashof operations},
+\href{https://arxiv.org/abs/2002.03889}{arXiv:2002.03889v1}.
+Theorem~5.2 (Cartan formula for $r < n-1$ and top Cartan formula with Browder bracket for $r = n-1$), Remark~5.3, and Theorem~5.8.
+
+\bibitem{HA}
+J.~Lurie,
+\emph{Higher Algebra},
+available at \url{https://www.math.ias.edu/~lurie/}.
+Propositions~3.2.3.1 and~3.2.4.7, Theorem~5.1.2.2, \S5.2.2, \S7.3, and Theorem~7.5.4.3.
+
+\bibitem{DAGXIII}
+J.~Lurie,
+\emph{Derived Algebraic Geometry XIII: Rational and $p$-adic Homotopy Theory},
+available at \url{https://www.math.ias.edu/~lurie/}.
+Definitions~2.4.1--2.4.2, Theorems~2.4.9 and~2.5.1, Corollary~2.6.12, and Theorem~2.6.13.
+
+\bibitem{MW}
+S.~Meyer and F.~Wagner,
+\emph{Derived $q$-Hodge complexes and refined $\mathrm{TC}^-$},
+\href{https://arxiv.org/abs/2410.23115v3}{arXiv:2410.23115v3} (3~November~2024), Theorem~3.18;
+later revised as \emph{$q$-Hodge complexes and refined $\mathrm{TC}^-$},
+\href{https://arxiv.org/abs/2410.23115v4}{arXiv:2410.23115v4} (8~October~2025).
+
+\bibitem{NS18}
+T.~Nikolaus and P.~Scholze,
+\emph{On topological cyclic homology},
+Acta Math.\ \textbf{221} (2018), 203--409;
+\href{https://arxiv.org/abs/1707.01799}{arXiv:1707.01799}.
+Corollary~IV.4.13.
+
+\bibitem{Petrov}
+A.~Petrov,
+\emph{Non-decomposability of the de Rham complex and non-semisimplicity of the Sen operator},
+\href{https://arxiv.org/abs/2302.11389v2}{arXiv:2302.11389v2}.
+Corollary~3.8 and Lemma~3.9 ($d=1$ symmetric-power decomposition), Remark~3.14 (the remark referring to Priddy), and Proposition~3.15(2) ($P^0 = \text{Frobenius}$).
+
+\bibitem{Priddy}
+S.~B.~Priddy,
+\emph{Mod-$p$ right derived functor algebras of the symmetric algebra functor},
+J.\ Pure Appl.\ Algebra \textbf{3} (1973), 337--356.
+
+\bibitem{Raksit}
+A.~Raksit,
+\emph{Hochschild homology and the derived de Rham complex revisited},
+\href{https://arxiv.org/abs/2007.02576}{arXiv:2007.02576v3}.
+Theorem~1.1.1(b)--(c), Construction~4.3.4, and Remark~4.3.6.
+
+\bibitem{Wku}
+F.~Wagner,
+\emph{$q$-de Rham cohomology and topological Hochschild homology over $\mathrm{ku}$},
+\href{https://arxiv.org/abs/2510.06057}{arXiv:2510.06057v1}.
+Assumption~3.2($\E_1$), Corollaries~3.15 and~3.21, Remark~4.2, Theorems~4.12, 4.14, 4.16, 4.17, and~4.27, Example~6.7, Theorem~6.10, Lemma~6.11, Lemma~6.13, and Remark~6.14.
+
+\end{thebibliography}
+
+\end{document}

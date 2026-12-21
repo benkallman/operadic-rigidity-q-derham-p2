@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Operadic Rigidity, Unnormalized Framing Dichotomies, and Higher Power Operations in Integral q-de Rham Cohomology at p = 2"
+type: software
+authors:
+  - family-names: "Kallman"
+    given-names: "Benjamin Banker"
+    email: "0x888.art@gmail.com"
+version: "1.0.0"
+date-released: "2026-12-21"
+repository-code: "https://github.com/benkallman/operadic-rigidity-q-derham-p2"
+license: CC-BY-4.0
+abstract: >-
+  Integral q-de Rham and q-Hodge complexes at p = 2, continued from the
+  companion paper on framing dependence: an unnormalized sigma-conjugacy
+  criterion and four-chart atlas, Cartier-lift coherence and universal
+  integral q-PD triple-overlap identities, an unconditional mod-t^2 2-adic
+  pole obstruction, verification of Wagner's Assumption 3.2(E1) at p = 2 for
+  framed smooth algebras, a mod-2 versus mod-4 operadic rigidity hierarchy on
+  the curved Artin-Schreier chart (unnormalized FilAlg_E_infinity emptiness
+  under R1-alg and DAG XIII; augmented FilAlg_E2 emptiness under R1-alg
+  alone; un-augmented E2 left open), and the classification of higher
+  Dyer-Lashof operations Q_i (i >= 2).
+keywords:
+  - q-de Rham cohomology
+  - q-Hodge complexes
+  - prismatic cohomology
+  - operadic rigidity
+  - filtered E2 algebras
+  - Dyer-Lashof operations
+  - p = 2
+references:
+  - type: unpublished
+    title: "Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral q-de Rham Cohomology at p = 2"
+    authors:
+      - family-names: "Kallman"
+        given-names: "Benjamin Banker"
+    year: 2026
+    doi: "10.5281/zenodo.25451504"
+    url: "https://zenodo.org/records/25451504"
+    notes: "Companion paper (Paper 1)"
+preferred-citation:
+  type: unpublished
+  title: "Operadic Rigidity, Unnormalized Framing Dichotomies, and Higher Power Operations in Integral q-de Rham Cohomology at p = 2"
+  authors:
+    - family-names: "Kallman"
+      given-names: "Benjamin Banker"
+      email: "0x888.art@gmail.com"
+  year: 2026
+  url: "https://github.com/benkallman/operadic-rigidity-q-derham-p2"
