@@ -6,10 +6,18 @@ authors:
   - family-names: "Kallman"
     given-names: "Benjamin Banker"
     email: "0x888.art@gmail.com"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-21"
-doi: "10.5281/zenodo.25494987"
+doi: "10.5281/zenodo.25494986"
+url: "https://doi.org/10.5281/zenodo.25494986"
 repository-code: "https://github.com/benkallman/operadic-rigidity-q-derham-p2"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25494986"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25494987"
+    description: "Zenodo DOI for version 1.0.0"
 license: CC-BY-4.0
 abstract: >-
   Integral q-de Rham and q-Hodge complexes at p = 2, continued from the
@@ -18,10 +26,11 @@ abstract: >-
   integral q-PD triple-overlap identities, an unconditional mod-t^2 2-adic
   pole obstruction, verification of Wagner's Assumption 3.2(E1) at p = 2 for
   framed smooth algebras, a mod-2 versus mod-4 operadic rigidity hierarchy on
-  the curved Artin-Schreier chart (unnormalized FilAlg_E_infinity emptiness
-  under R1-alg and DAG XIII; augmented FilAlg_E2 emptiness under R1-alg
-  alone; un-augmented E2 left open), and the classification of higher
-  Dyer-Lashof operations Q_i (i >= 2).
+  the curved Artin-Schreier chart (with explicit associated-graded evaluation
+  bridge, 2-finite approximations B((Z/2^k)^r), unnormalized FilAlg_E_infinity
+  emptiness under R1-alg and DAG XIII, augmented FilAlg_E2 emptiness under
+  R1-alg alone, and un-augmented E2 left open), and the classification of
+  higher Dyer-Lashof operations Q_i (i >= 2).
 keywords:
   - q-de Rham cohomology
   - q-Hodge complexes
@@ -37,9 +46,9 @@ references:
       - family-names: "Kallman"
         given-names: "Benjamin Banker"
     year: 2026
-    doi: "10.5281/zenodo.25451504"
-    url: "https://zenodo.org/records/25451504"
-    notes: "Companion paper (Paper 1)"
+    doi: "10.5281/zenodo.25451503"
+    url: "https://doi.org/10.5281/zenodo.25451503"
+    notes: "Companion paper (Paper 1, concept DOI)"
 preferred-citation:
   type: unpublished
   title: "Operadic Rigidity, Unnormalized Framing Dichotomies, and Higher Power Operations in Integral q-de Rham Cohomology at p = 2"
@@ -48,5 +57,5 @@ preferred-citation:
       given-names: "Benjamin Banker"
       email: "0x888.art@gmail.com"
   year: 2026
-  doi: "10.5281/zenodo.25494987"
-  url: "https://doi.org/10.5281/zenodo.25494987"
+  doi: "10.5281/zenodo.25494986"
+  url: "https://doi.org/10.5281/zenodo.25494986"
