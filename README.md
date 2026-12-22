@@ -9,10 +9,11 @@ This paper continues the study begun in *Framing Dependence, Canonical Compariso
 | Item | Value |
 |---|---|
 | Paper 1 Concept DOI (all versions) | [10.5281/zenodo.25451503](https://doi.org/10.5281/zenodo.25451503) |
+| Paper 1 v1.1.0 DOI | [10.5281/zenodo.25513420](https://doi.org/10.5281/zenodo.25513420) |
 | Paper 1 v1.0.0 DOI | [10.5281/zenodo.25451504](https://doi.org/10.5281/zenodo.25451504) |
 | Paper 1 repository | https://github.com/benkallman/framing-dependence-q-derham-p2 |
 
-Zenodo archive for this paper (Paper 2): concept DOI [10.5281/zenodo.25494986](https://doi.org/10.5281/zenodo.25494986), v1.0.0 DOI [10.5281/zenodo.25494987](https://doi.org/10.5281/zenodo.25494987).
+Zenodo archive for this paper (Paper 2): concept DOI [10.5281/zenodo.25494986](https://doi.org/10.5281/zenodo.25494986), v1.1.0 DOI [10.5281/zenodo.25513470](https://doi.org/10.5281/zenodo.25513470), v1.0.0 DOI [10.5281/zenodo.25494987](https://doi.org/10.5281/zenodo.25494987).
 
 ## Version history
 
