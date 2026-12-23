@@ -114,7 +114,7 @@ The present paper is a self-contained sequel that moves from \emph{normalized} c
 \item \textbf{Wagner's Assumption~$3.2(\E_1)$ at $p = 2$} (\S\ref{sec:wagner-e1}): complete verification of $3.2(\E_1)$ for every framed smooth $A$-algebra (closing Wagner's Example~6.7 at $p = 2$), fixed-framing comparison of the ad-hoc $(\E_1)$ and solid $(\E_2)$ even filtrations via Wagner's Postnikov bifiltration~\cite[Corollary~3.15]{Wku} and HKR identification~\cite[Corollary~3.21]{Wku} together with $p$-quasi-syntomic descent, and a mod-$4$ Witt-vector structure-map defect separating distinct framings whose mod-$2$ perfections coincide.
 \item \textbf{The mod-$2$ vs.\ mod-$4$ operadic rigidity hierarchy} (\S\ref{sec:rigidity}): constructing an explicit associated-graded $\bar{t}$-inverted evaluation bridge from $F^\star_{\mathrm{alg}}(\widehat{S}_{\mathrm{curved}},\sq)/4$ to $C^*(T^2; W_2(\F_{2^d}))$ and showing that the mod-$2$ equivalence $\Psi$ on $S_{\mathrm{curved}}$ cannot lift to $(\Z/4)\llbracket t\rrbracket$ in $\FilAlg_{\E_\infty}$ (combining $2$-finite approximations $B(\Z/2^k\Z)^2$, Lurie's \emph{DAG~XIII}~\cite[Theorem~2.6.13]{DAGXIII}, bar-bialgebra rigidity, and coordinate-free Cartier/valuation obstructions) or in augmented $\FilAlg_{\E_2}$ (via an unconditional cochain-level bar-bialgebra and Mahler idempotent proof requiring no \emph{DAG~XIII}, combined with $\mathrm{R1\text{-}alg}$), whereas pointwise rigidity fails sharply at $\E_1$; we also isolate and honestly leave open the un-augmented $\E_2$ case after refuting the naive Hochschild shuffle-product route.
 \item \textbf{Higher Dyer--Lashof operations $Q_i$ ($i \ge 2$) and the topological dependency audit} (\S\ref{sec:higher-qi}): proving $Q_r|_{H^k(G^\star_X)} = \Lambda^k(Q_1)\,\delta_{r,k}$ in every dimension $d \ge 1$ (so no $Q_i$ with $i \ge 2$ yields a new framing obstruction beyond $Q_1$), proving that all mod-$2$ operations $Q_i$ are blind to the mod-$4$ obstruction matrix $M_P$, and auditing the exact dependency of our results on Wagner's topological $\TC^-$ bridge.
-\item \textbf{Computational verification summary} (\S\ref{sec:manifest}): documenting the standalone pure-Python-3 reproducibility companion suite ($28/28$ normal passes, $22/22$ perturbation failures, zero files written) and cleanly scoping what is verified symbolically versus proved by hand in the text.
+\item \textbf{Computational verification summary} (\S\ref{sec:manifest}): documenting the standalone pure-Python-3 reproducibility companion suite ($28/28$ normal passes, $28/28$ perturbation failures, zero files written) and cleanly scoping what is verified symbolically versus proved by hand in the text.
 \end{enumerate}
 
 \subsection{Explicit separation of algebraic and topological hinges}
@@ -132,6 +132,10 @@ Its companion operational hinge \textbf{$\mathrm{R1\text{-}op}$} identifies Petr
 \item \textbf{Hinge $\mathrm{R1\text{-}top}$ (topological $\TC^-$ identification at $p = 2$):} The identification of $F^\star_{\mathrm{alg}}(S,\sq)$ with the even filtration on $\TC^-(\ku_{S,\sq}/\ku)$ at $p = 2$, which passes through Wagner's Theorems~4.14, 4.16, and~4.27~\cite{Wku} (with Theorem~4.27 invoking the $q$-Hodge filtration formalism of~\cite[Definition~3.2]{Wag25}). As audited in \S\ref{sec:higher-qi}, \textbf{none} of the algebraic, cosimplicial, $\GrDAlg$, $\FilDAlg$, $\FilAlg_{\E_2}$, or $\FilAlg_{\E_\infty}$ theorems in \S\S\ref{sec:atlas}--\ref{sec:higher-qi} depend on $\mathrm{R1\text{-}top}$.
 \end{itemize}
 
+\paragraph{Why $\mathrm{R1\text{-}alg}$ is the right algebraic object.}
+The fixed-framing totalization $F^\star_{\mathrm{alg}}(S,\sq)$ is not an ad-hoc substitute for Wagner's topological even filtration: it is the presentable $\FilDAlg$ limit of the same degreewise $(2,t)$-completed $q$-PD \v{C}ech nerve that Bhatt--Scholze and Wagner use to compute $q$-crystalline cohomology after framing~\cite[Theorem~16.22]{BS},~\cite[\S6.11--6.12]{Wku}. Working with this algebraic totalization lets us compare framings by explicit cochain and filtered-algebra maps ($\sigma$-conjugacy matrices, $Q_1 = \bar{t}K_X$, evaluation bridges to $C^*(T^r; W_m(\F_{2^d}))$) without assuming the $\TC^-$ identification at $p=2$. The $S^1$-equivariant $\E_\infty$ comparison remains open in Wagner's Remark~4.2; Theorem~4.16 is the printed $\E_1$ comparison, headed ``(Nikolaus, unpublished).'' Thus $\mathrm{R1\text{-}alg}$ is the minimal unconditional model in which the mod-$2$/mod-$4$ operadic hierarchy of Table~\ref{tab:hierarchy} can be stated and proved; $\mathrm{R1\text{-}top}$ is a separate bridge, not a prerequisite.
+
+
 \begin{table}[ht]
 \centering
 \caption{Summary of the mod-$2$ vs.\ mod-$4$ operadic hierarchy on the $2$-dimensional curved Artin--Schreier chart $S_{\mathrm{curved}}$ for the framings $X = (x,y)$ and $U = (x+z,y)$.}
@@ -146,8 +150,8 @@ $\GrDAlg_{\F_2[\bar{t}]}$ (normalized) & $\F_2[\bar{t}]$ & $\varnothing$ & $K_U 
 $\GrDAlg_{\F_2[\bar{t}]}$ (unnormalized) & $\F_2[\bar{t}]$ & \textbf{Nonempty} ($\Psi = \Phi \circ (f_0)_*$) & All-weights mod-$2$ map (Thm.~\ref{thm:curved-psi}) \\
 $\Fil\mathrm{Mod}$ (filtered modules) & $\Z_2\llbracket t\rrbracket$, $(\Z/4)\llbracket t\rrbracket$ & \textbf{Nonempty} & Normalized filtered-module lift (Prop.~\ref{prop:filmod}) \\
 Pointwise $\Alg_{\E_1}(R)$ on $C^*(T^r;R)$ & $W_2(\F_{2^d})$ & Non-rigid (all $\GL_r(R)$) & Strict $\E_1$-formality (Thm.~\ref{thm:e1-formal}) \\
-$\FilAlg_{\E_2}^{\mathrm{aug}}$ (unnormalized) & $(\Z/4)\llbracket t\rrbracket$ & $\varnothing$ (all of $\Aut(S_0)$) & Bar-bialgebra + Mahler (Thm.~\ref{thm:e2-aug}(1)) \\
-$\FilAlg_{\E_2}^{\mathrm{aug}}$ lifting mod-$2$ equiv. & $(\Z/4)\llbracket t\rrbracket$ & $\varnothing$ & Special case of augmented emptiness (Cor.~\ref{cor:e2-lift}, from Thm.~\ref{thm:e2-aug}(1)) \\
+$\FilAlg_{\E_2}^{\mathrm{aug}}$ (unnormalized) & $(\Z/4)\llbracket t\rrbracket$ & $\varnothing$ (all of $\Aut(S_0)$) & Bar-bialgebra + Mahler (Thm.~\ref{thm:e2-aug}) \\
+$\FilAlg_{\E_2}^{\mathrm{aug}}$ lifting mod-$2$ equiv. & $(\Z/4)\llbracket t\rrbracket$ & $\varnothing$ & Special case of augmented emptiness (Cor.~\ref{cor:e2-lift}, from Thm.~\ref{thm:e2-aug}) \\
 $\FilAlg_{\E_2}$ (un-augmented, general) & $(\Z/4)\llbracket t\rrbracket$ & \textbf{Open} (Problem~\ref{prob:unaug-e2}) & Shuffle $\neq \cup_1$ (\S\ref{sec:open-e2}) \\
 $\FilAlg_{\E_\infty}$ (unnormalized) & $(\Z/4)\llbracket t\rrbracket$, $\Z_2\llbracket t\rrbracket$ & $\varnothing$ (all of $\Aut(S_0)$) & Lem.~F/G + Prop.~H/I (Thm.~\ref{thm:einfty-all}) \\
 \bottomrule
@@ -568,7 +572,7 @@ with $\gr^w(\widetilde{\alpha}) = \id$ for all $w \ge 0$; reducing modulo $4$ gi
 \begin{proof}
 (1)~Since $\widehat{S}$ is $2$-torsion-free and $2$-adically complete, lifting an $\F_2$-basis of $\widehat{S}/2$ gives $\widehat{S} \cong \widehat{\bigoplus}_I \Z_2$ as a $2$-adically free $\Z_2$-module. As $\Omega^i_{\widehat{S}/\Z_2}$ is finite projective over $\widehat{S}$, each $q\Omega^i_X = \Omega^i_{\widehat{S}/\Z_2}\llbracket t\rrbracket$ is a direct summand of a $(2,t)$-adically free module $\widehat{\bigoplus}_J \Z_2\llbracket t\rrbracket$, and $\RHom_{\Z_2\llbracket t\rrbracket}\bigl(\widehat{\bigoplus}_J \Z_2\llbracket t\rrbracket, N\bigr) \simeq \prod_J N$ is concentrated in degree $0$ for every $(2,t)$-complete module $N$. Hence the bounded complex $q\Omega^\bullet_X$ is cofibrant in the $(2,t)$-complete derived category $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$.
 
-(2)~By Bhatt--Scholze~\cite[Theorem~16.18 and Theorem~16.22]{BS}, each framed $q$-de Rham complex $q\Omega^\bullet_\sq$ is canonically equivalent in $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$ to the intrinsic $q$-crystalline cohomology $q\Omega_{\widehat{S}/\Z_2\llbracket t\rrbracket} \simeq \triangle_{\widehat{S}^{(1)}/\Z_2\llbracket t\rrbracket}$, compatibly with the de Rham reduction modulo $t$. Composing the two comparisons for $X$ and $U$ produces a canonical unfiltered equivalence $\alpha_{\mathrm{BS}} : q\Omega^\bullet_X \xrightarrow{\sim} q\Omega^\bullet_U$ in $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$ whose reduction modulo $t$ is homotopic to $\id_{\Omega^\bullet_{\widehat{S}/\Z_2}}$. By~(1), $\alpha_{\mathrm{BS}}$ is represented by a strict $\Z_2\llbracket t\rrbracket$-linear cochain map $\alpha : q\Omega^\bullet_X \to q\Omega^\bullet_U$, and $\alpha \bmod t = \id + \dd h_0 + h_0 \dd$ for a $\Z_2$-linear homotopy $h_0$.
+(2)~By Bhatt--Scholze~\cite[Theorem~16.22]{BS}, each framed $q$-de Rham complex $q\Omega^\bullet_\sq$ is canonically equivalent in $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$ to the intrinsic $q$-crystalline cohomology $q\Omega_{\widehat{S}/\Z_2\llbracket t\rrbracket}$, compatibly with the de Rham reduction modulo $t$ read off from \cite[Constructions~16.19 and 16.20]{BS} at $q=1$. Composing the two comparisons for $X$ and $U$ produces a canonical unfiltered equivalence $\alpha_{\mathrm{BS}} : q\Omega^\bullet_X \xrightarrow{\sim} q\Omega^\bullet_U$ in $D_{\mathrm{comp}}(\Z_2\llbracket t\rrbracket)$ whose reduction modulo $t$ is homotopic to $\id_{\Omega^\bullet_{\widehat{S}/\Z_2}}$. By~(1), $\alpha_{\mathrm{BS}}$ is represented by a strict $\Z_2\llbracket t\rrbracket$-linear cochain map $\alpha : q\Omega^\bullet_X \to q\Omega^\bullet_U$, and $\alpha \bmod t = \id + \dd h_0 + h_0 \dd$ for a $\Z_2$-linear homotopy $h_0$.
 
 (3)~Extend $h_0$ $\Z_2\llbracket t\rrbracket$-linearly to $\tilde{h}_0$ and set $\widetilde{\alpha} := \alpha - \nabla_U \tilde{h}_0 - \tilde{h}_0 \nabla_X$. Then $\widetilde{\alpha}$ is a strict $\Z_2\llbracket t\rrbracket$-linear cochain map with $\widetilde{\alpha} \equiv \id \pmod t$ on the nose.
 
@@ -1000,7 +1004,7 @@ We summarize the four genuine open frontiers isolated by this work:
 \label{sec:manifest}
 % ============================================================================
 
-Every proof in Sections~\ref{sec:atlas}--\ref{sec:higher-qi} is self-contained in the text above. As an optional reproducibility companion, the algebraic identities, finite-field matrix classifications, Witt-vector arithmetic, bar-bialgebra products, Mahler idempotents, cosimplicial cochain witnesses, and structured dependency-ledger checks have also been cross-checked by a standalone pure-Python-3 verification suite (using only the Python standard library, writing zero files, and run in isolated mode \texttt{python3 -I} from an empty temporary directory), achieving \textbf{28/28 PASS} (exit status $0$) in normal mode and \textbf{22/22 FAIL} (exit status $1$) under deliberate sign, coefficient, or framing perturbations (\texttt{--perturb}). Table~\ref{tab:manifest} summarizes the computational scope of each module.
+Every proof in Sections~\ref{sec:atlas}--\ref{sec:higher-qi} is self-contained in the text above. As an optional reproducibility companion, the algebraic identities, finite-field matrix classifications, Witt-vector arithmetic, bar-bialgebra products, Mahler idempotents, cosimplicial cochain witnesses, and structured dependency-ledger checks have also been cross-checked by a standalone pure-Python-3 verification suite (using only the Python standard library, writing zero files, and run in isolated mode \texttt{python3 -I} from an empty temporary directory), achieving \textbf{28/28 PASS} (exit status $0$) in normal mode and \textbf{28/28 FAIL} (exit status $1$) under deliberate sign, coefficient, or framing perturbations (\texttt{--perturb}). Table~\ref{tab:manifest} summarizes the computational scope of each module.
 
 \begin{table}[ht]
 \centering
@@ -1045,7 +1049,7 @@ B.~Bhatt and P.~Scholze,
 \emph{Prisms and prismatic cohomology},
 Ann.\ of Math.\ \textbf{196} (2022), 1135--1275;
 \href{https://arxiv.org/abs/1905.08229}{arXiv:1905.08229v4}.
-Lemma~16.10, Theorem~16.18, Construction~16.19, and Theorem~16.22.
+Constructions~16.19 and 16.20, and Theorem~16.22.
 
 \bibitem{DR25}
 S.~Devalapurkar and A.~Raksit,
@@ -1074,13 +1078,13 @@ Theorem~5.2 (Cartan formula for $r < n-1$ and top Cartan formula with Browder br
 J.~Lurie,
 \emph{Higher Algebra},
 available at \url{https://www.math.ias.edu/~lurie/}.
-Propositions~3.2.3.1 and~3.2.4.7, Theorem~5.1.2.2, \S5.2.2, \S7.3, and Theorem~7.5.4.3.
+Proposition~3.2.3.1, Theorem~5.1.2.2, \S5.2.2, \S7.3, and Theorem~7.5.4.3.
 
 \bibitem{DAGXIII}
 J.~Lurie,
 \emph{Derived Algebraic Geometry XIII: Rational and $p$-adic Homotopy Theory},
 available at \url{https://www.math.ias.edu/~lurie/}.
-Definitions~2.4.1--2.4.2, Example~2.6.9, and Theorem~2.6.13.
+Definition~2.4.2, Example~2.6.9, and Theorem~2.6.13.
 
 \bibitem{MW}
 S.~Meyer and F.~Wagner,
@@ -1111,13 +1115,13 @@ J.\ Pure Appl.\ Algebra \textbf{3} (1973), 337--356.
 A.~Raksit,
 \emph{Hochschild homology and the derived de Rham complex revisited},
 \href{https://arxiv.org/abs/2007.02576}{arXiv:2007.02576v3}.
-Theorem~1.1.1(b)--(c), Construction~4.3.4, and Remark~4.3.6.
+Construction~4.3.4 and Remark~4.3.6.
 
 \bibitem{Wku}
 F.~Wagner,
 \emph{$q$-de Rham cohomology and topological Hochschild homology over $\mathrm{ku}$},
 \href{https://arxiv.org/abs/2510.06057}{arXiv:2510.06057v1}.
-Assumption~3.2($\E_1$), Remark~3.4, Corollaries~3.15 and~3.21, Remark~4.2, Theorems~4.12, 4.14, 4.16, 4.17, and~4.27, Example~6.7, Theorem~6.10, Lemma~6.11, Lemma~6.13, and Remark~6.14.
+Assumption~3.2($\E_1$), Remark~3.4, Corollaries~3.15 and~3.21, Remark~4.2, Theorems~4.12, 4.14, 4.16, 4.17, and~4.27, Example~6.7, Lemma~6.11, and Lemma~6.13.
 
 \bibitem{Wag25}
 F.~Wagner,
