@@ -1,0 +1,50 @@
+{
+  "files": [
+    "Paper2_v1.2.pdf",
+    "Paper2_v1.2.tex",
+    "README.md",
+    "CITATION.cff"
+  ],
+  "github_release_tag": "v1.2",
+  "metadata": {
+    "creators": [
+      {
+        "affiliation": "Independent researcher",
+        "name": "Kallman, Benjamin Banker"
+      }
+    ],
+    "keywords": [
+      "q-de Rham cohomology",
+      "q-Hodge filtration",
+      "framing dependence",
+      "operadic rigidity",
+      "Dyer-Lashof operations",
+      "Mahler polynomials",
+      "p=2"
+    ],
+    "notes": "Paper 2 v1.2 in the integral q-de Rham at p=2 series. Closes OP 5.16 (E2-induced Hochschild product is the cup1 Mahler product), un-augmented FilAlg_E2 Statement B under R1-alg, and G3 closed-negative (twisted augmentations separated). Remark 4.2 target (M) remains open. Previous version v1.1.2 DOI 10.5281/zenodo.25580580. AI Disclosure Statement in the manuscript.",
+    "publication_date": "2026-12-26",
+    "publication_type": "preprint",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25580580",
+        "relation": "isNewVersionOf",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "10.5281/zenodo.25513420",
+        "relation": "continues",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "10.5281/zenodo.25661034",
+        "relation": "isContinuedBy",
+        "resource_type": "publication-preprint"
+      }
+    ],
+    "title": "Operadic Rigidity, Unnormalized Framing Dichotomies, and Higher Power Operations in Integral q-de Rham Cohomology at p = 2",
+    "upload_type": "publication",
+    "version": "1.2"
+  },
+  "suggested_github_repo": "operadic-rigidity-q-derham-p2"
+}
